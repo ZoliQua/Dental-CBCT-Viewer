@@ -7,6 +7,7 @@ import type { Fiducial } from '@/core/fiducials';
 import type { ParsedPlan } from '@/core/planIO';
 import type { Volume3DQuality, Volume3DColormap } from '@/core/volume3DPreset';
 import { gateAction, holdBack, applyFeatures, isHeldEmpty, withHeld, type HeldPlan } from '@/core/features';
+import { reanchorAnatomy } from '@/core/anatomyAnchor';
 import { useFeatures } from './FeaturesContext';
 
 export interface ViewerState {
@@ -489,7 +490,15 @@ export function viewerReducer(state: ViewerState, action: ViewerAction): ViewerS
     case 'SET_ERROR':
       return { ...state, error: action.payload, isLoading: false, loadProgress: null };
     case 'SET_ARCH_CURVE':
-      return { ...state, archCurveControlPoints: action.payload };
+      // Nerve / sinus tracings were clicked on the panoramic surface: move
+      // them with it (same arch position and height), in the same update, so
+      // the panoramic is recomputed once (see core/anatomyAnchor). A plan
+      // load sets curve and anatomy together and is left as saved.
+      return {
+        ...state,
+        archCurveControlPoints: action.payload,
+        anatomy: reanchorAnatomy(state.anatomy, state.archCurveControlPoints, action.payload),
+      };
     case 'SET_PANORAMIC_SLAB':
       return { ...state, panoramicSlabWidth: action.payload };
     case 'SET_PANORAMIC_PROJECTION':
