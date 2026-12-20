@@ -11,7 +11,7 @@ export function useDicomLoader() {
   const loadTokenRef = useRef(0);
 
   const loadFiles = useCallback(
-    async (files: File[]) => {
+    async (selected: File[]) => {
       const token = ++loadTokenRef.current;
       const stale = () => loadTokenRef.current !== token;
       dispatch({ type: 'SET_LOADING', payload: true });
@@ -20,11 +20,19 @@ export function useDicomLoader() {
         // Cornerstone + the DICOM/native parsers load on demand (see
         // ensureCornerstone) so the landing page stays light.
         await ensureCornerstone();
-        const [{ parseDicomFiles }, { importNativeVolume }] = await Promise.all([
+        const [{ parseDicomFiles }, { importNativeVolume, expandZipArchives }] = await Promise.all([
           import('@/core/dicomLoader'),
           import('@/core/import'),
         ]);
         if (stale()) return;
+        // ZIP archives (a zipped study, or an export such as Vatech's
+        // DCM_FILE.CT) are unpacked first, so their content takes the same
+        // route as a folder: native detection, then DICOM.
+        const files = await expandZipArchives(selected, (done, total) => {
+          if (!stale()) dispatch({ type: 'SET_LOAD_PROGRESS', payload: { loaded: done, total } });
+        });
+        if (stale()) return;
+        const fromArchive = new Set(files.filter((f) => !selected.includes(f)));
         // Native (non-DICOM) CT exports first — GALILEOS / OneVolume folders.
         const native = await importNativeVolume(files, (pct) => {
           if (!stale()) dispatch({ type: 'SET_LOAD_PROGRESS', payload: { loaded: pct, total: 100 } });
@@ -38,9 +46,11 @@ export function useDicomLoader() {
         }
 
         // Otherwise treat the selection as DICOM (.dcm, .dicom, or no extension).
+        // An archive's content is all tried: exporters name slices freely
+        // (.IMA, .CT…), and the parser skips whatever is not DICOM.
         const dicomFiles = files.filter((f) => {
           const name = f.name.toLowerCase();
-          return name.endsWith('.dcm') || name.endsWith('.dicom') || !name.includes('.');
+          return fromArchive.has(f) || name.endsWith('.dcm') || name.endsWith('.dicom') || !name.includes('.');
         });
         if (dicomFiles.length === 0) {
           dispatch({ type: 'SET_ERROR', payload: t('error.noDicom') });

@@ -7,6 +7,23 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
 
 ## [Unreleased]
 
+### Added
+
+- **ZIP archives of DICOM slices open directly** (towards #10). Some
+  scanners export a CBCT as one ZIP of per-slice DICOM files — Vatech's
+  `DCM_FILE.CT` is one: several hundred CT Image Storage slices, JPEG
+  Lossless, 16-bit signed — and users zip study folders to move them around.
+  An archive is recognised by its signature, whatever its extension, and
+  unpacked into the usual DICOM (or GALILEOS / OneVolume) pipeline. No new
+  dependency: a small reader reads only the central directory up front,
+  serves stored entries as slices of the file (no copy), and inflates
+  deflated ones with the browser's `DecompressionStream`, off the main thread.
+  Budgets as for the other imports (2 GiB unpacked, 20 000 entries, no entry
+  past its declared size); ZIP64, encrypted entries and other compression
+  methods are refused with a clear message. The file picker now offers
+  `.zip` and `.ct`. 10 tests on synthetic data and an end-to-end test; a
+  synthetic 450-slice, 600 × 600 export opens in about 2.5 s.
+
 ## [1.5.0] — 2026-11-23
 
 ### Added

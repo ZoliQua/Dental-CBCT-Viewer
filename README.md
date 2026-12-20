@@ -28,7 +28,7 @@
 - 🦷 **Panoramic (OPG) reconstruction** along a draggable dental-arch curve — or let **Auto arch** estimate the arch from the scan — plus tiltable, perpendicular **cross-sections**
 - 🔀 **Panoramic layout with swappable panes**: blow the cross-section or the 3D view up to the big slot and back; the 3D pane marks **where the cross-section cuts**
 - 😁 **3D IO view** — the CBCT with the patient's **intraoral scans** on it, one layer per arch, each with its own toggle; the view appears in the switcher as soon as an arch scan is loaded
-- 🗂️ **Multi-study** — DICOM folders, `.dcm` files, **GALILEOS** and **OneVolume / Morita** exports in a series tree; each study keeps its own plan
+- 🗂️ **Multi-study** — DICOM folders, `.dcm` files, **GALILEOS** and **OneVolume / Morita** exports, and **ZIP archives** of DICOM slices (e.g. Vatech `DCM_FILE.CT`) in a series tree; each study keeps its own plan
 
 **Implant planning**
 - 🎯 **Guided implant planning** — true 3D implant bodies with drill sleeve and osteotomy axis, shown consistently in every view

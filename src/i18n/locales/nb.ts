@@ -19,7 +19,7 @@ const nb: Dict = {
   'landing.aboutTitle': 'Om',
   'landing.aboutBody': 'Jeg er Zoltán Dul (ZoliQua), utvikler av dentalprogramvare.',
   'landing.aboutBuilt': 'Bygget med React, TypeScript og Cornerstone3D.',
-  'landing.fileTypes': 'Støtter DICOM (.dcm-filer eller en undersøkelses-/seriemappe), GALILEOS-mappeeksporter (*_vol_0) og OneVolume / Morita CT_0.vol-mapper — CT / CBCT. Komprimert og ukomprimert DICOM støttes.',
+  'landing.fileTypes': 'Støtter DICOM (.dcm-filer eller en undersøkelses-/seriemappe), GALILEOS-mappeeksporter (*_vol_0) og OneVolume / Morita CT_0.vol-mapper — CT / CBCT. Komprimert og ukomprimert DICOM støttes. ZIP-arkiver med DICOM-snitt åpnes også direkte, uansett filendelse (f.eks. Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Prøv eksempelet',
   'landing.sampleDesc': 'Har du ingen skanning for hånden? Last inn en anonymisert CBCT — alene eller sammen med de tilhørende intraorale skanningene av over- og underkjeven.',
   'landing.uploadTitle': 'Din DICOM',

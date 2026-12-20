@@ -19,7 +19,7 @@ const ru: Dict = {
   'landing.aboutTitle': 'О проекте',
   'landing.aboutBody': 'Меня зовут Zoltán Dul (ZoliQua), я разрабатываю стоматологическое программное обеспечение.',
   'landing.aboutBuilt': 'Создано на React, TypeScript и Cornerstone3D.',
-  'landing.fileTypes': 'Поддерживаются DICOM (файлы .dcm или папка исследования/серии), экспорт GALILEOS (*_vol_0) и папки OneVolume / Morita CT_0.vol — КТ / КЛКТ. Поддерживается сжатый и несжатый DICOM.',
+  'landing.fileTypes': 'Поддерживаются DICOM (файлы .dcm или папка исследования/серии), экспорт GALILEOS (*_vol_0) и папки OneVolume / Morita CT_0.vol — КТ / КЛКТ. Поддерживается сжатый и несжатый DICOM. Архивы ZIP со срезами DICOM тоже открываются напрямую, независимо от расширения (например, Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Попробуйте пример',
   'landing.sampleDesc': 'Нет снимка под рукой? Загрузите анонимизированную КЛКТ — отдельно или вместе с соответствующими внутриротовыми сканами верхней и нижней челюсти.',
   'landing.uploadTitle': 'Ваш DICOM',

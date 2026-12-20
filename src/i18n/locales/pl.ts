@@ -19,7 +19,7 @@ const pl: Dict = {
   'landing.aboutTitle': 'O aplikacji',
   'landing.aboutBody': 'Nazywam się Zoltán Dul (ZoliQua) i tworzę oprogramowanie stomatologiczne.',
   'landing.aboutBuilt': 'Zbudowane z użyciem React, TypeScript i Cornerstone3D.',
-  'landing.fileTypes': 'Obsługuje DICOM (pliki .dcm lub folder badania/serii), eksporty folderów GALILEOS (*_vol_0) oraz foldery OneVolume / Morita CT_0.vol — CT / CBCT. Obsługiwany jest DICOM skompresowany i nieskompresowany.',
+  'landing.fileTypes': 'Obsługuje DICOM (pliki .dcm lub folder badania/serii), eksporty folderów GALILEOS (*_vol_0) oraz foldery OneVolume / Morita CT_0.vol — CT / CBCT. Obsługiwany jest DICOM skompresowany i nieskompresowany. Archiwa ZIP z warstwami DICOM również otwierają się bezpośrednio, niezależnie od rozszerzenia (np. Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Wypróbuj przykład',
   'landing.sampleDesc': 'Nie masz badania pod ręką? Wczytaj zanonimizowane CBCT — samo lub razem z dopasowanymi skanami wewnątrzustnymi szczęki i żuchwy.',
   'landing.uploadTitle': 'Twój DICOM',

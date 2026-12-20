@@ -19,7 +19,7 @@ const fi: Dict = {
   'landing.aboutTitle': 'Tietoja',
   'landing.aboutBody': 'Olen Zoltán Dul (ZoliQua), hammaslääketieteellisten ohjelmistojen kehittäjä.',
   'landing.aboutBuilt': 'Toteutettu Reactilla, TypeScriptillä ja Cornerstone3D:llä.',
-  'landing.fileTypes': 'Hyväksyy DICOMin (.dcm-tiedostot tai tutkimus-/sarjakansio), GALILEOS-kansioviennit (*_vol_0) sekä OneVolume / Morita CT_0.vol -kansiot — CT / CBCT. Sekä pakattu että pakkaamaton DICOM on tuettu.',
+  'landing.fileTypes': 'Hyväksyy DICOMin (.dcm-tiedostot tai tutkimus-/sarjakansio), GALILEOS-kansioviennit (*_vol_0) sekä OneVolume / Morita CT_0.vol -kansiot — CT / CBCT. Sekä pakattu että pakkaamaton DICOM on tuettu. Myös DICOM-leikkeitä sisältävät ZIP-arkistot avautuvat suoraan tiedostopäätteestä riippumatta (esim. Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Kokeile esimerkkiä',
   'landing.sampleDesc': 'Eikö kuvausta ole käsillä? Lataa anonymisoitu CBCT — yksinään tai yhdessä vastaavien ylä- ja alaleuan suunsisäisten skannausten kanssa.',
   'landing.uploadTitle': 'Oma DICOM',

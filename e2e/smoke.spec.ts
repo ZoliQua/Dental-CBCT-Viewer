@@ -94,3 +94,22 @@ test('does not offer the 3D IO view without an intraoral scan', async ({ page })
   await expect(page.getByText('CBCT sample', { exact: false }).first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole('button', { name: '3D IO view' })).toHaveCount(0);
 });
+
+test('opens a ZIP archive of DICOM slices, whatever its extension', async ({ page }) => {
+  const { makeZip, phantomSlices } = await import('../tests/syntheticDicom');
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+
+  // A synthetic phantom series (no patient data), zipped the way a scanner
+  // export is: one file, a non-.zip extension, slices under a folder.
+  const slices = phantomSlices({ slices: 12, size: 64 });
+  const zip = makeZip(slices.map((data, k) => ({ name: `CT/CT${String(k + 1).padStart(4, '0')}.dcm`, data, method: 8 as const })));
+
+  await page.goto('/');
+  await page.locator('input[type="file"]').first().setInputFiles({ name: 'DCM_FILE.CT', mimeType: 'application/octet-stream', buffer: Buffer.from(zip) });
+
+  // The series lands in the tree with all its slices, and a viewport mounts.
+  await expect(page.getByText('CT · 12 images').first()).toBeVisible({ timeout: 60_000 });
+  await expect(page.locator('[data-vp]').first()).toBeVisible();
+  expect(errors, `unexpected page errors:\n${errors.join('\n')}`).toEqual([]);
+});

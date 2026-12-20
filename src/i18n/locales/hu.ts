@@ -18,7 +18,7 @@ const hu: Dict = {
   'landing.aboutTitle': 'Névjegy',
   'landing.aboutBody': 'Dul Zoltán (ZoliQua) vagyok, fogászati szoftverfejlesztő.',
   'landing.aboutBuilt': 'React, TypeScript és Cornerstone3D alapokon.',
-  'landing.fileTypes': 'DICOM (.dcm fájlok vagy vizsgálat/sorozat mappa), GALILEOS mappa-exportok (*_vol_0) és OneVolume / Morita CT_0.vol mappák — CT / CBCT. Tömörített és tömörítetlen DICOM is támogatott.',
+  'landing.fileTypes': 'DICOM (.dcm fájlok vagy vizsgálat/sorozat mappa), GALILEOS mappa-exportok (*_vol_0) és OneVolume / Morita CT_0.vol mappák — CT / CBCT. Tömörített és tömörítetlen DICOM is támogatott. A DICOM-szeleteket tartalmazó ZIP-archívumok is közvetlenül megnyílnak, kiterjesztéstől függetlenül (pl. Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Próbáld ki a mintát',
   'landing.sampleDesc': 'Nincs kéznél felvétel? Tölts be egy anonim CBCT-t — önmagában, vagy a hozzá tartozó felső és alsó intraorális scannel együtt.',
   'landing.uploadTitle': 'A saját DICOM-od',
