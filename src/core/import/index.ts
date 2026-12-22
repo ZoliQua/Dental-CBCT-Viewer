@@ -7,6 +7,7 @@
 import { matchGalileos, parseGalileos } from './galileos';
 import { matchOneVolume, parseOneVolume } from './onevolume';
 import { buildRawVolume } from './rawVolumeLoader';
+export { expandZipArchives } from './zipArchive';
 import type { DicomStudyInfo } from '@/types/dicom';
 
 export type ImportFormat = 'galileos' | 'onevolume';

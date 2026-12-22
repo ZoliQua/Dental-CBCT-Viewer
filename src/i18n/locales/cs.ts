@@ -19,7 +19,7 @@ const cs: Dict = {
   'landing.aboutTitle': 'O aplikaci',
   'landing.aboutBody': 'Jsem Zoltán Dul (ZoliQua), vývojář stomatologického softwaru.',
   'landing.aboutBuilt': 'Vytvořeno pomocí React, TypeScript a Cornerstone3D.',
-  'landing.fileTypes': 'Podporuje DICOM (soubory .dcm nebo složku studie/série), exporty složek GALILEOS (*_vol_0) a složky OneVolume / Morita CT_0.vol — CT / CBCT. Podporován je komprimovaný i nekomprimovaný DICOM.',
+  'landing.fileTypes': 'Podporuje DICOM (soubory .dcm nebo složku studie/série), exporty složek GALILEOS (*_vol_0) a složky OneVolume / Morita CT_0.vol — CT / CBCT. Podporován je komprimovaný i nekomprimovaný DICOM. Přímo se otevírají i archivy ZIP s řezy DICOM, bez ohledu na příponu (např. Vatech DCM_FILE.CT).',
   'landing.sampleTitle': 'Vyzkoušejte ukázku',
   'landing.sampleDesc': 'Nemáte po ruce snímek? Načtěte anonymizované CBCT — samostatně, nebo spolu s odpovídajícími intraorálními skeny horní a dolní čelisti.',
   'landing.uploadTitle': 'Vaše DICOM',

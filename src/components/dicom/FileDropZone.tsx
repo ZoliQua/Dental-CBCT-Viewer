@@ -124,7 +124,7 @@ export function FileDropZone() {
           multiple
           onChange={handleFileInput}
           className="hidden"
-          accept=".dcm,.dicom,application/dicom"
+          accept=".dcm,.dicom,application/dicom,.zip,application/zip,.ct"
         />
         {/* Folder: a whole study/series directory (Chromium: webkitdirectory) */}
         <input
