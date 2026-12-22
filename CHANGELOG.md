@@ -37,6 +37,16 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
   moved. New `core/anatomyAnchor.ts`; 8 tests, including a reprojection
   within one voxel and an A → B → A round trip.
 
+- **Draw arch: start the panoramic curve over, point by point.** Next to
+  *Auto arch*, *Draw arch* clears the curve and lets you click a new one on
+  the axial view, from either end of the arch; a dashed preview shows the
+  spline as it grows. *Finish* (or a double-click, or Enter) commits it in one
+  step, so the panoramic is recomputed once; *Remove last point* (Backspace)
+  steps back and *Cancel* (Escape) leaves the previous curve untouched. The
+  points are reordered right → left like every other arch, so the panoramic is
+  never mirrored. New pure `finishDrawnArch` in `core/archCurve`; 5 tests and
+  an end-to-end test. Strings in all 15 languages.
+
 ## [1.5.0] — 2026-11-23
 
 ### Added

@@ -235,6 +235,14 @@ const pl: Dict = {
   'arch.auto': 'Auto łuk',
   'arch.autoFailed': 'Nie udało się tu wyznaczyć łuku — przewiń widok osiowy do warstwy przechodzącej przez zęby / wyrostek zębodołowy i spróbuj ponownie.',
   'arch.autoTitle': 'Wyznacz łuk zębowy na podstawie badania (można go potem edytować)',
+  'arch.draw': 'Narysuj łuk',
+  'arch.drawTitle': 'Wyczyść krzywą i wyklikaj nową w widoku osiowym, punkt po punkcie',
+  'arch.drawHint': 'Klikaj wzdłuż łuku, od jednego końca do drugiego',
+  'arch.drawCount': 'Punkty: {n}',
+  'arch.drawUndo': 'Usuń ostatni punkt',
+  'arch.drawFinish': 'Zakończ',
+  'arch.drawFinishTitle': 'Zastąp krzywą łuku (dwuklik lub Enter)',
+  'arch.drawMin': 'Co najmniej {n} punkty',
 
   // Implant
   'implant.defaultName': 'Implant {n}',
@@ -397,7 +405,7 @@ const pl: Dict = {
   'help.layoutsTitle': 'Układy',
   'help.layoutsBody': 'Zmieniaj układ na górnym pasku: „Widok 2D” (pojedyncza warstwa z narzędziami na obrazie), „Widok 3D” (wolumen 3D z powiązanymi widokami osiowym, strzałkowym i czołowym) oraz „Widok panoramiczny” (OPG z widokiem osiowym, przekrojem poprzecznym i 3D). W widoku panoramicznym przycisk ⤢ w małym okienku przenosi je na duże miejsce — naciśnij go w okienku, które zostało przesunięte, aby zamienić z powrotem. Ikona siatki określa, które panele pokazuje widok 3D. Powiększenie na pasku stanu dotyczy dużego widoku.',
   'help.panoramicTitle': 'Panorama (OPG)',
-  'help.panoramicBody': 'Obraz panoramiczny jest rekonstruowany wzdłuż czerwonej krzywej łuku narysowanej w widoku osiowym. Przeciągaj niebieskie punkty kontrolne, aby dopasować ją do łuku zębowego; grubość slabu i projekcję (AVG/MIP) ustawia się na pasku narzędzi. Żółta pozioma linia to warstwa osiowa; przeciągnij ją, aby przewijać.',
+  'help.panoramicBody': 'Obraz panoramiczny jest rekonstruowany wzdłuż czerwonej krzywej łuku narysowanej w widoku osiowym. Przeciągaj niebieskie punkty kontrolne, aby dopasować ją do łuku zębowego; grubość slabu i projekcję (AVG/MIP) ustawia się na pasku narzędzi. Żółta pozioma linia to warstwa osiowa; przeciągnij ją, aby przewijać. Aby zacząć od nowa, kliknij Narysuj łuk i wyklikaj łuk punkt po punkcie (dwuklik lub Enter kończy, Escape anuluje).',
   'help.crossTitle': 'Przekrój poprzeczny',
   'help.crossBody': 'Przekrój poprzeczny jest prostopadły do łuku w miejscu niebieskiej linii na panoramie. Przeciągnij linię, aby przesuwać się wzdłuż łuku; przeciągnij okrągłe uchwyty na jej końcach, aby pochylić przekrój wzdłuż łuku (±30°).',
   'help.implantTitle': 'Planowanie implantów',

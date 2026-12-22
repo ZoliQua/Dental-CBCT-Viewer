@@ -156,3 +156,37 @@ export function offsetCurve(curve: Point2[], normals: Point2[], distance: number
     p[1] + normals[i][1] * distance,
   ]);
 }
+
+// ── Hand-drawn arch ────────────────────────────────────────────
+
+/** Fewest clicks that make a usable arch (a Catmull-Rom curve with a bend). */
+export const MIN_DRAWN_ARCH_POINTS = 3;
+
+/**
+ * Turn the points clicked in "draw arch" mode into control points.
+ *
+ * - Points closer than `minSpacingMm` to the previous one are dropped: a
+ *   double-click to finish lands two clicks on the same spot, and a zero-length
+ *   segment would give the curve a meaningless normal there.
+ * - The result runs from the patient's right to their left (smallest world X
+ *   first, LPS), the order every arch in the app uses (see
+ *   `generateDefaultArchCurve`). The user may click from either end; without
+ *   this, an arch drawn left → right would mirror the panoramic and flip the
+ *   buccal / lingual sides of the cross-sections.
+ *
+ * Returns `null` when fewer than `MIN_DRAWN_ARCH_POINTS` distinct points remain.
+ *
+ * @example
+ * finishDrawnArch([[30, 0], [0, -20], [-30, 0]]); // → [[-30, 0], [0, -20], [30, 0]]
+ */
+export function finishDrawnArch(points: Point2[], minSpacingMm = 0.5): Point2[] | null {
+  const kept: Point2[] = [];
+  for (const p of points) {
+    if (!Number.isFinite(p[0]) || !Number.isFinite(p[1])) continue;
+    const last = kept[kept.length - 1];
+    if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < minSpacingMm) continue;
+    kept.push([p[0], p[1]]);
+  }
+  if (kept.length < MIN_DRAWN_ARCH_POINTS) return null;
+  return kept[0][0] > kept[kept.length - 1][0] ? kept.reverse() : kept;
+}

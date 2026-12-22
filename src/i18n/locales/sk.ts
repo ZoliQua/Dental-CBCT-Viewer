@@ -235,6 +235,14 @@ const sk: Dict = {
   'arch.auto': 'Auto oblúk',
   'arch.autoFailed': 'Oblúk tu nemožno odhadnúť — posuňte axiálne zobrazenie na rez prechádzajúci zubami / alveolárnym výbežkom a skúste to znova.',
   'arch.autoTitle': 'Odhadnúť zubný oblúk zo snímky (potom ho možno upraviť)',
+  'arch.draw': 'Nakresliť oblúk',
+  'arch.drawTitle': 'Vymazať krivku a naklikať novú v axiálnom zobrazení, bod po bode',
+  'arch.drawHint': 'Klikajte pozdĺž oblúka, od jedného konca k druhému',
+  'arch.drawCount': 'Body: {n}',
+  'arch.drawUndo': 'Odstrániť posledný bod',
+  'arch.drawFinish': 'Dokončiť',
+  'arch.drawFinishTitle': 'Nahradiť krivku oblúka (dvojklik alebo Enter)',
+  'arch.drawMin': 'Aspoň {n} body',
 
   // Implant
   'implant.defaultName': 'Implantát {n}',
@@ -397,7 +405,7 @@ const sk: Dict = {
   'help.layoutsTitle': 'Rozloženia',
   'help.layoutsBody': 'Rozloženie prepnete v hornej lište: „2D zobrazenie“ (jeden rez s nástrojmi v obraze), „3D zobrazenie“ (3D objem s prepojeným axiálnym, sagitálnym a koronálnym rezom) a „Panoramatické zobrazenie“ (OPG s axiálnym, priečnym rezom a 3D). V panoramatickom zobrazení tlačidlo ⤢ v malom paneli presunie tento panel na veľkú pozíciu — stlačením na paneli, ktorý sa vysunul, ich vymeníte späť. Ikona mriežky určuje, ktoré panely 3D zobrazenie ukazuje. Zväčšenie v stavovej lište zodpovedá veľkému zobrazeniu.',
   'help.panoramicTitle': 'Panoráma (OPG)',
-  'help.panoramicBody': 'Panoramatický obraz je rekonštruovaný pozdĺž červenej krivky oblúka zakreslenej na axiálnom reze. Ťahaním modrých kontrolných bodov ju prispôsobte zubnému oblúku; šírka vrstvy a projekcia (AVG/MIP) sa nastavujú v nástrojovej lište. Žltá vodorovná čiara je axiálny rez; ťahaním ním listujete.',
+  'help.panoramicBody': 'Panoramatický obraz je rekonštruovaný pozdĺž červenej krivky oblúka zakreslenej na axiálnom reze. Ťahaním modrých kontrolných bodov ju prispôsobte zubnému oblúku; šírka vrstvy a projekcia (AVG/MIP) sa nastavujú v nástrojovej lište. Žltá vodorovná čiara je axiálny rez; ťahaním ním listujete. Ak chcete začať odznova, kliknite na Nakresliť oblúk a naklikajte oblúk bod po bode (dvojklik alebo Enter na dokončenie, Escape na zrušenie).',
   'help.crossTitle': 'Priečny rez',
   'help.crossBody': 'Priečny rez je kolmý na oblúk v mieste modrej čiary na panoráme. Ťahaním čiary sa posúvate pozdĺž oblúka; ťahaním okrúhlych úchytov na jej koncoch rez nakloníte pozdĺž oblúka (±30°).',
   'help.implantTitle': 'Plánovanie implantátov',

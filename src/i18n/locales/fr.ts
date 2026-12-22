@@ -235,6 +235,14 @@ const fr: Dict = {
   'arch.auto': 'Arcade auto',
   'arch.autoFailed': 'Impossible d’estimer l’arcade ici — faites défiler la vue axiale jusqu’à une coupe passant par les dents / la crête alvéolaire et réessayez.',
   'arch.autoTitle': 'Estimer l’arcade dentaire à partir de l’examen (modifiable ensuite)',
+  'arch.draw': 'Tracer l’arcade',
+  'arch.drawTitle': 'Effacer la courbe et en cliquer une nouvelle sur l’axiale, point par point',
+  'arch.drawHint': 'Cliquez le long de l’arcade, d’une extrémité à l’autre',
+  'arch.drawCount': '{n} points',
+  'arch.drawUndo': 'Retirer le dernier point',
+  'arch.drawFinish': 'Terminer',
+  'arch.drawFinishTitle': 'Remplacer la courbe d’arcade (double-clic ou Entrée)',
+  'arch.drawMin': 'Au moins {n} points',
 
   // Implant
   'implant.defaultName': 'Implant {n}',
@@ -397,7 +405,7 @@ const fr: Dict = {
   'help.layoutsTitle': 'Dispositions',
   'help.layoutsBody': 'Changez de disposition depuis la barre supérieure : « Vue 2D » (une seule coupe avec outils sur l’image), « Vue 3D » (un volume 3D avec axiale, sagittale et coronale liées) et « Vue panoramique » (l’OPG avec axiale, coupe transversale et 3D). Dans la vue panoramique, le bouton ⤢ d’un petit panneau le place dans l’emplacement principal — appuyez dessus sur le panneau déplacé pour revenir. L’icône de grille configure les panneaux affichés par la vue 3D. Le zoom de la barre d’état suit la vue principale.',
   'help.panoramicTitle': 'Panoramique (OPG)',
-  'help.panoramicBody': 'L’image panoramique est reconstruite le long de la courbe d’arcade rouge tracée sur la vue axiale. Faites glisser les points de contrôle bleus pour l’adapter à l’arcade dentaire ; l’épaisseur et la projection (AVG/MIP) se règlent dans la barre d’outils. La ligne horizontale jaune correspond à la coupe axiale ; faites-la glisser pour défiler.',
+  'help.panoramicBody': 'L’image panoramique est reconstruite le long de la courbe d’arcade rouge tracée sur la vue axiale. Faites glisser les points de contrôle bleus pour l’adapter à l’arcade dentaire ; l’épaisseur et la projection (AVG/MIP) se règlent dans la barre d’outils. La ligne horizontale jaune correspond à la coupe axiale ; faites-la glisser pour défiler. Pour repartir de zéro, cliquez sur « Tracer l’arcade » puis cliquez l’arcade point par point (double-clic ou Entrée pour terminer, Échap pour annuler).',
   'help.crossTitle': 'Coupe transversale',
   'help.crossBody': 'La coupe transversale est perpendiculaire à l’arcade au niveau de la ligne bleue sur la panoramique. Faites glisser la ligne pour vous déplacer le long de l’arcade ; faites glisser les poignées rondes à ses extrémités pour incliner la coupe le long de l’arcade (±30°).',
   'help.implantTitle': 'Planification implantaire',

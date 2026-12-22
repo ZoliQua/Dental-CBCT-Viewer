@@ -9,6 +9,8 @@ import {
   resampleByArcLength,
   computeCurveNormals,
   totalArcLength,
+  finishDrawnArch,
+  generateDefaultArchCurve,
 } from '../src/core/archCurve';
 
 type Point2 = [number, number];
@@ -86,5 +88,39 @@ describe('computeCurveNormals', () => {
 describe('totalArcLength', () => {
   it('sums segment lengths', () => {
     expect(totalArcLength([[0, 0], [3, 4], [3, 14]])).toBeCloseTo(15, 9);
+  });
+});
+
+describe('finishDrawnArch', () => {
+  it('keeps an arch clicked from the patient right as it is', () => {
+    const pts: Point2[] = [[-30, 10], [-15, -15], [0, -25], [15, -15], [30, 10]];
+    expect(finishDrawnArch(pts)).toEqual(pts);
+  });
+
+  it('reverses an arch clicked from the patient left, to match the default arch', () => {
+    const pts: Point2[] = [[30, 10], [0, -25], [-30, 10]];
+    const out = finishDrawnArch(pts)!;
+    expect(out).toEqual([[-30, 10], [0, -25], [30, 10]]);
+    // Same direction as the generated arch: smallest X first.
+    const def = generateDefaultArchCurve([0, 0], [100, 100]);
+    expect(Math.sign(out[out.length - 1][0] - out[0][0])).toBe(Math.sign(def[def.length - 1][0] - def[0][0]));
+  });
+
+  it('drops the duplicate point a finishing double-click leaves', () => {
+    const pts: Point2[] = [[-30, 10], [0, -25], [30, 10], [30.1, 10.1]];
+    expect(finishDrawnArch(pts)).toEqual([[-30, 10], [0, -25], [30, 10]]);
+  });
+
+  it('needs three distinct points', () => {
+    expect(finishDrawnArch([])).toBeNull();
+    expect(finishDrawnArch([[0, 0], [10, 0]])).toBeNull();
+    expect(finishDrawnArch([[0, 0], [10, 0], [10, 0.2]])).toBeNull();
+  });
+
+  it('ignores non-finite points and does not mutate its input', () => {
+    const pts: Point2[] = [[30, 0], [NaN, 1], [0, -20], [-30, 0]];
+    const copy = pts.map((p) => [...p]);
+    expect(finishDrawnArch(pts)).toEqual([[-30, 0], [0, -20], [30, 0]]);
+    expect(pts).toEqual(copy);
   });
 });
