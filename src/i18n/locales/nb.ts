@@ -335,6 +335,8 @@ const nb: Dict = {
   'settings.help.sliceOpacity': 'Gjennomsiktighet for CT-snittplanene som vises inne i 3D-volumet.',
   'settings.help.patient': 'Disse feltene vises i den eksporterte PDF-rapporten.',
   'settings.help.panoramic': 'Innstillinger for panoramarekonstruksjonen (slab, projeksjon, oppløsning).',
+  'settings.anatomyFollowsArch': "Opptegninger følger buen",
+  'settings.anatomyFollowsArchHint': "Når buekurven endres, flytter nerve- og sinusopptegninger seg med panoramaflaten (samme posisjon langs buen og samme høyde). Av: De blir værende i 3D der de ble tegnet – der kanalen er; avstandskontrollene bruker den posisjonen. Kontroller uansett opptegningene på nytt etter en større endring av buen.",
   'settings.help.implant': 'Sikkerhetsmargin og minsteavstand til nerve, sinus og naboimplantater.',
   'settings.help.guide': 'Mål for den utskrivbare kirurgiske malen.',
   'settings.tab.threed': '3D-visning',

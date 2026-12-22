@@ -322,6 +322,8 @@ const de: Dict = {
   'settings.help.sliceOpacity': 'Transparenz der CT-Schnittebenen im 3D-Volumen.',
   'settings.help.patient': 'Diese Felder erscheinen im exportierten PDF-Bericht.',
   'settings.help.panoramic': 'Einstellungen der Panorama-Rekonstruktion (Schicht, Projektion, Auflösung).',
+  'settings.anatomyFollowsArch': "Nachzeichnungen folgen dem Bogen",
+  'settings.anatomyFollowsArchHint': "Ändert sich die Bogenkurve, wandern Nerv- und Sinus-Nachzeichnungen mit der Panoramafläche mit (gleiche Position entlang des Bogens und gleiche Höhe). Aus: Sie bleiben in 3D dort, wo sie gezeichnet wurden – dort, wo der Kanal liegt; die Abstandsprüfungen verwenden diese Position. Prüfen Sie die Nachzeichnungen nach einer größeren Bogenänderung in jedem Fall erneut.",
   'settings.help.implant': 'Sicherheitsabstand und Mindestabstand zu Nerv, Sinus und Nachbarimplantaten.',
   'settings.help.guide': 'Abmessungen der druckbaren OP-Schablone.',
   'settings.tab.threed': '3D-Ansicht',

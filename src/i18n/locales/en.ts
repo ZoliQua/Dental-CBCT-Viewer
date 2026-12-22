@@ -335,6 +335,8 @@ const en: Dict = {
   'settings.help.sliceOpacity': 'Transparency of the CT slice planes shown inside the 3D volume.',
   'settings.help.patient': 'These fields appear in the exported PDF report.',
   'settings.help.panoramic': 'Controls for the panoramic reconstruction (slab, projection, resolution).',
+  'settings.anatomyFollowsArch': "Tracings follow the arch",
+  'settings.anatomyFollowsArchHint': "When the arch curve changes, nerve and sinus tracings move with the panoramic surface (same position along the arch and height). Off: they stay where they were drawn in 3D, which is where the canal is — the clearance checks use that position. Re-check tracings after a large arch change either way.",
   'settings.help.implant': 'Safety margin and minimum clearance to nerve, sinus and neighbouring implants.',
   'settings.help.guide': 'Dimensions of the printable surgical guide.',
   'settings.tab.threed': '3D view',

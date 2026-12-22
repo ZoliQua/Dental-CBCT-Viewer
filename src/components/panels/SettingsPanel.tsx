@@ -283,6 +283,16 @@ export function SettingsPanel() {
                   <option value={3.0}>3.0 mm</option><option value={5.0}>5.0 mm</option>
                 </select>
               </Field>
+              <label className="flex items-start gap-2 pt-1 text-[12px] text-slate-700 dark:text-slate-300">
+                <input
+                  type="checkbox"
+                  className="mt-0.5"
+                  checked={state.display.anatomyFollowsArch}
+                  onChange={(e) => dispatch({ type: 'SET_DISPLAY', payload: { anatomyFollowsArch: e.target.checked } })}
+                />
+                {t('settings.anatomyFollowsArch')}
+              </label>
+              <Help>{t('settings.anatomyFollowsArchHint')}</Help>
             </Section>
           )}
 

@@ -335,6 +335,8 @@ const pl: Dict = {
   'settings.help.sliceOpacity': 'Przezroczystość płaszczyzn warstw CT wyświetlanych wewnątrz wolumenu 3D.',
   'settings.help.patient': 'Te pola pojawiają się w eksportowanym raporcie PDF.',
   'settings.help.panoramic': 'Ustawienia rekonstrukcji panoramicznej (slab, projekcja, rozdzielczość).',
+  'settings.anatomyFollowsArch': "Obrysy podążają za łukiem",
+  'settings.anatomyFollowsArchHint': "Gdy krzywa łuku się zmienia, obrysy nerwu i zatoki przesuwają się wraz z powierzchnią panoramiczną (ta sama pozycja wzdłuż łuku i ta sama wysokość). Wyłączone: pozostają w 3D tam, gdzie zostały narysowane – tam, gdzie jest kanał; kontrole odległości używają tej pozycji. W obu przypadkach sprawdź obrysy ponownie po większej zmianie łuku.",
   'settings.help.implant': 'Margines bezpieczeństwa i minimalna odległość od nerwu, zatoki i sąsiednich implantów.',
   'settings.help.guide': 'Wymiary szablonu chirurgicznego do druku.',
   'settings.tab.threed': 'Widok 3D',

@@ -280,6 +280,7 @@ export function planFromObject(obj: any): ParsedPlan | null {
       colormap3d: (['grayscale', 'cool', 'warm', 'spectral', 'inverted'] as string[]).includes(d2.colormap3d)
         ? (d2.colormap3d as DisplayConfig['colormap3d'])
         : DISPLAY_DEFAULTS.colormap3d,
+      anatomyFollowsArch: bool(d2.anatomyFollowsArch, DISPLAY_DEFAULTS.anatomyFollowsArch),
     },
   };
 }

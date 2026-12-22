@@ -322,6 +322,8 @@ const hu: Dict = {
   'settings.help.sliceOpacity': 'A 3D volumenben megjelenő CT-szeletsíkok átlátszósága.',
   'settings.help.patient': 'Ezek a mezők megjelennek az exportált PDF-riportban.',
   'settings.help.panoramic': 'A panoráma-rekonstrukció beállításai (réteg, projekció, felbontás).',
+  'settings.anatomyFollowsArch': "A nyomvonalak kövessék az ívet",
+  'settings.anatomyFollowsArchHint': "Ha az ívgörbe változik, az ideg- és arcüreg-nyomvonalak a panorámafelülettel együtt mozdulnak (ugyanott az ív mentén, ugyanazon a magasságon). Kikapcsolva ott maradnak a térben, ahol megrajzoltad őket — ahol a csatorna van —, és a távolság-ellenőrzés ezt a helyet használja. Nagyobb ívváltozás után mindkét esetben ellenőrizd újra a nyomvonalakat.",
   'settings.help.implant': 'Biztonsági margó és minimális távolság ideghez, arcüreghez, szomszéd implantátumhoz.',
   'settings.help.guide': 'A nyomtatható sebészi sablon méretei.',
   'settings.tab.threed': '3D nézet',

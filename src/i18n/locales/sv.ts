@@ -335,6 +335,8 @@ const sv: Dict = {
   'settings.help.sliceOpacity': 'Genomskinlighet för de CT-snittplan som visas inuti 3D-volymen.',
   'settings.help.patient': 'Dessa fält visas i den exporterade PDF-rapporten.',
   'settings.help.panoramic': 'Inställningar för panoramarekonstruktionen (skikt, projektion, upplösning).',
+  'settings.anatomyFollowsArch': "Ritningar följer bågen",
+  'settings.anatomyFollowsArchHint': "När bågkurvan ändras flyttas nerv- och sinusritningar med panoramaytan (samma position längs bågen och samma höjd). Av: De stannar i 3D där de ritades – där kanalen är; avståndskontrollerna använder den positionen. Kontrollera i båda fallen ritningarna igen efter en större ändring av bågen.",
   'settings.help.implant': 'Säkerhetsmarginal och minsta avstånd till nerv, sinus och grannimplantat.',
   'settings.help.guide': 'Mått för den utskrivbara kirurgiska mallen.',
   'settings.tab.threed': '3D-vy',

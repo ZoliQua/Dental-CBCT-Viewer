@@ -322,6 +322,8 @@ const es: Dict = {
   'settings.help.sliceOpacity': 'Transparencia de los planos de corte de la TC dentro del volumen 3D.',
   'settings.help.patient': 'Estos campos aparecen en el informe PDF exportado.',
   'settings.help.panoramic': 'Controles de la reconstrucción panorámica (corte, proyección, resolución).',
+  'settings.anatomyFollowsArch': "Los trazados siguen la arcada",
+  'settings.anatomyFollowsArchHint': "Cuando cambia la curva de la arcada, los trazados del nervio y del seno se mueven con la superficie panorámica (misma posición a lo largo de la arcada y misma altura). Desactivado: permanecen donde se dibujaron en 3D, que es donde está el conducto; las comprobaciones de distancia usan esa posición. En ambos casos, vuelva a revisar los trazados tras un cambio importante de la arcada.",
   'settings.help.implant': 'Margen de seguridad y distancia mínima a nervio, seno e implantes vecinos.',
   'settings.help.guide': 'Dimensiones de la férula quirúrgica imprimible.',
   'settings.tab.threed': 'Vista 3D',

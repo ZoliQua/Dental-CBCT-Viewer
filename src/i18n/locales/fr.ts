@@ -335,6 +335,8 @@ const fr: Dict = {
   'settings.help.sliceOpacity': 'Transparence des plans de coupe CT affichés dans le volume 3D.',
   'settings.help.patient': 'Ces champs apparaissent dans le rapport PDF exporté.',
   'settings.help.panoramic': 'Réglages de la reconstruction panoramique (épaisseur, projection, résolution).',
+  'settings.anatomyFollowsArch': "Les tracés suivent l'arcade",
+  'settings.anatomyFollowsArchHint': "Quand la courbe d'arcade change, les tracés du nerf et du sinus se déplacent avec la surface panoramique (même position le long de l'arcade, même hauteur). Désactivé : ils restent là où ils ont été tracés en 3D, c'est-à-dire là où se trouve le canal ; les contrôles de distance utilisent cette position. Dans les deux cas, revérifiez les tracés après un changement important de l'arcade.",
   'settings.help.implant': 'Marge de sécurité et distance minimale au nerf, au sinus et aux implants voisins.',
   'settings.help.guide': 'Dimensions du guide chirurgical imprimable.',
   'settings.tab.threed': 'Vue 3D',

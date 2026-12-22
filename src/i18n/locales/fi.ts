@@ -335,6 +335,8 @@ const fi: Dict = {
   'settings.help.sliceOpacity': '3D-volyymin sisällä näytettävien CT-leiketasojen läpinäkyvyys.',
   'settings.help.patient': 'Nämä kentät näkyvät viedyssä PDF-raportissa.',
   'settings.help.panoramic': 'Panoraamarekonstruktion säädöt (kerros, projektio, resoluutio).',
+  'settings.anatomyFollowsArch': "Piirrokset seuraavat kaarta",
+  'settings.anatomyFollowsArchHint': "Kun kaarikäyrä muuttuu, hermo- ja sinuspiirrokset siirtyvät panoraamapinnan mukana (sama kohta kaarella ja sama korkeus). Pois: ne pysyvät 3D:ssä siellä, minne ne piirrettiin – missä kanava on; etäisyystarkistukset käyttävät tätä sijaintia. Tarkista piirrokset joka tapauksessa uudelleen suuremman kaarimuutoksen jälkeen.",
   'settings.help.implant': 'Turvamarginaali ja vähimmäisetäisyys hermoon, poskionteloon ja naapuri-implantteihin.',
   'settings.help.guide': 'Tulostettavan kirurgisen ohjaimen mitat.',
   'settings.tab.threed': '3D-näkymä',

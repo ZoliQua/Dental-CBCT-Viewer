@@ -140,6 +140,13 @@ export interface DisplayConfig {
   quality3d: Volume3DQuality;
   /** 3D colormap (RGB transfer function tint) */
   colormap3d: Volume3DColormap;
+  /**
+   * When the arch curve changes, move nerve / sinus tracings with the
+   * panoramic surface (same arch position and height; see core/anatomyAnchor).
+   * Off by default: the tracings then stay where they were drawn in world
+   * space, which is where the canal is, and the clearance checks use that.
+   */
+  anatomyFollowsArch: boolean;
 }
 
 export const DISPLAY_DEFAULTS: DisplayConfig = {
@@ -159,6 +166,7 @@ export const DISPLAY_DEFAULTS: DisplayConfig = {
   preset3d: 'X-Ray',
   quality3d: 'medium',
   colormap3d: 'grayscale',
+  anatomyFollowsArch: false,
 };
 
 /** One landmark pair (scan point + corresponding CBCT point), world mm. */
@@ -490,14 +498,18 @@ export function viewerReducer(state: ViewerState, action: ViewerAction): ViewerS
     case 'SET_ERROR':
       return { ...state, error: action.payload, isLoading: false, loadProgress: null };
     case 'SET_ARCH_CURVE':
-      // Nerve / sinus tracings were clicked on the panoramic surface: move
-      // them with it (same arch position and height), in the same update, so
-      // the panoramic is recomputed once (see core/anatomyAnchor). A plan
-      // load sets curve and anatomy together and is left as saved.
+      // By default nerve / sinus tracings stay where they were drawn in world
+      // space. With display.anatomyFollowsArch on they move with the
+      // panoramic surface instead (same arch position and height), in the
+      // same update, so the panoramic is recomputed once (see
+      // core/anatomyAnchor). A plan load sets curve and anatomy together and
+      // is left as saved.
       return {
         ...state,
         archCurveControlPoints: action.payload,
-        anatomy: reanchorAnatomy(state.anatomy, state.archCurveControlPoints, action.payload),
+        anatomy: state.display.anatomyFollowsArch
+          ? reanchorAnatomy(state.anatomy, state.archCurveControlPoints, action.payload)
+          : state.anatomy,
       };
     case 'SET_PANORAMIC_SLAB':
       return { ...state, panoramicSlabWidth: action.payload };

@@ -335,6 +335,8 @@ const pt: Dict = {
   'settings.help.sliceOpacity': 'Transparência dos planos de corte do CT mostrados dentro do volume 3D.',
   'settings.help.patient': 'Estes campos aparecem no relatório PDF exportado.',
   'settings.help.panoramic': 'Controlos da reconstrução panorâmica (espessura, projeção, resolução).',
+  'settings.anatomyFollowsArch': "Os traçados seguem a arcada",
+  'settings.anatomyFollowsArchHint': "Quando a curva da arcada muda, os traçados do nervo e do seio movem-se com a superfície panorâmica (mesma posição ao longo da arcada e mesma altura). Desligado: ficam onde foram desenhados em 3D, que é onde está o canal; as verificações de distância usam essa posição. Em qualquer caso, volte a verificar os traçados após uma alteração grande da arcada.",
   'settings.help.implant': 'Margem de segurança e distância mínima ao nervo, ao seio e aos implantes vizinhos.',
   'settings.help.guide': 'Dimensões da guia cirúrgica imprimível.',
   'settings.tab.threed': 'Vista 3D',

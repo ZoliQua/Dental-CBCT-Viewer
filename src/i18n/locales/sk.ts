@@ -335,6 +335,8 @@ const sk: Dict = {
   'settings.help.sliceOpacity': 'Priehľadnosť rezných rovín CT zobrazených vnútri 3D objemu.',
   'settings.help.patient': 'Tieto polia sa zobrazia v exportovanej PDF správe.',
   'settings.help.panoramic': 'Nastavenia panoramatickej rekonštrukcie (vrstva, projekcia, rozlíšenie).',
+  'settings.anatomyFollowsArch': "Trasy sledujú oblúk",
+  'settings.anatomyFollowsArchHint': "Keď sa zmení krivka oblúka, trasy nervu a sínusu sa posunú s panoramatickou plochou (rovnaká poloha pozdĺž oblúka aj výška). Vypnuté: zostanú v 3D tam, kde boli nakreslené – tam, kde je kanál; kontroly vzdialenosti používajú túto polohu. Po väčšej zmene oblúka trasy v každom prípade znova skontrolujte.",
   'settings.help.implant': 'Bezpečnostný okraj a minimálny odstup od nervu, sínusu a susedných implantátov.',
   'settings.help.guide': 'Rozmery tlačiteľnej chirurgickej šablóny.',
   'settings.tab.threed': '3D zobrazenie',

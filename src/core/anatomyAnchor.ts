@@ -14,8 +14,10 @@
  * same arch position `s`, same height `z`, and the same buccolingual offset
  * `d` from the curve (0 for points clicked on the panoramic; kept for any
  * point that was off the surface, e.g. from an older plan). It runs in the
- * SET_ARCH_CURVE reducer, so the tracing and the curve change in one state
- * update and the panoramic is recomputed once.
+ * SET_ARCH_CURVE reducer, only when `display.anatomyFollowsArch` is on (off by
+ * default: the tracings then stay world-fixed, where the canal is), so the
+ * tracing and the curve change in one state update and the panoramic is
+ * recomputed once.
  *
  * Precision: `s` is resolved on the same 500-sample dense curve that
  * `archFrameAt` / `nearestArchFrame` use. A point clicked on the panoramic

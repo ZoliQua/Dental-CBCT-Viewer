@@ -90,9 +90,21 @@ describe('reanchorAnatomy', () => {
 });
 
 describe('SET_ARCH_CURVE', () => {
-  it('moves the tracings with the curve in the same update, and leaves implants alone', () => {
+  it('by default leaves the tracings where they were drawn in world space', () => {
+    const start = { ...initialState, archCurveControlPoints: archA, anatomy: [traced(archA, clicks)] };
+    expect(start.display.anatomyFollowsArch).toBe(false);
+    const next = viewerReducer(start, { type: 'SET_ARCH_CURVE', payload: archB });
+    expect(next.archCurveControlPoints).toBe(archB);
+    expect(next.anatomy).toBe(start.anatomy);
+  });
+
+  it('with the option on, moves the tracings with the curve in the same update, and leaves implants alone', () => {
     const implant = { id: 'i1', name: 'I1', visible: true, position: [1, 2, 3] as P3, diameter: 4, length: 10, angleBLDeg: 0, angleMDDeg: 0 };
-    const start = { ...initialState, archCurveControlPoints: archA, anatomy: [traced(archA, clicks)], implants: [implant] };
+    const start = {
+      ...initialState,
+      display: { ...initialState.display, anatomyFollowsArch: true },
+      archCurveControlPoints: archA, anatomy: [traced(archA, clicks)], implants: [implant],
+    };
     const next = viewerReducer(start, { type: 'SET_ARCH_CURVE', payload: archB });
     expect(next.archCurveControlPoints).toBe(archB);
     const p = next.anatomy[0].points[2];
