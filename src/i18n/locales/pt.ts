@@ -235,6 +235,14 @@ const pt: Dict = {
   'arch.auto': 'Arcada auto',
   'arch.autoFailed': 'Não foi possível estimar a arcada aqui — percorra a vista axial até um corte que passe pelos dentes / crista alveolar e tente novamente.',
   'arch.autoTitle': 'Estimar a arcada dentária a partir do exame (editável depois)',
+  'arch.draw': 'Desenhar arcada',
+  'arch.drawTitle': 'Limpar a curva e marcar uma nova na vista axial, ponto a ponto',
+  'arch.drawHint': 'Clique ao longo da arcada, de uma extremidade à outra',
+  'arch.drawCount': '{n} pontos',
+  'arch.drawUndo': 'Remover o último ponto',
+  'arch.drawFinish': 'Concluir',
+  'arch.drawFinishTitle': 'Substituir a curva da arcada (duplo clique ou Enter)',
+  'arch.drawMin': 'Pelo menos {n} pontos',
 
   // Implante
   'implant.defaultName': 'Implante {n}',
@@ -397,7 +405,7 @@ const pt: Dict = {
   'help.layoutsTitle': 'Disposições',
   'help.layoutsBody': 'Mude a disposição na barra superior: «Vista 2D» (um único corte com ferramentas sobre a imagem), «Vista 3D» (um volume 3D com axial, sagital e coronal ligadas) e «Vista panorâmica» (a OPG com axial, corte transversal e 3D). Na vista panorâmica, o botão ⤢ num painel pequeno troca-o para a posição principal — prima-o no painel que saiu para voltar a trocar. O ícone de grelha configura os painéis mostrados na vista 3D. O zoom da barra de estado acompanha a vista principal.',
   'help.panoramicTitle': 'Panorâmica (OPG)',
-  'help.panoramicBody': 'A imagem panorâmica é reconstruída ao longo da curva de arcada vermelha desenhada na vista axial. Arraste os pontos de controlo azuis para a ajustar à arcada dentária; a espessura e a projeção (AVG/MIP) definem-se na barra de ferramentas. A linha horizontal amarela é o corte axial; arraste-a para percorrer.',
+  'help.panoramicBody': 'A imagem panorâmica é reconstruída ao longo da curva de arcada vermelha desenhada na vista axial. Arraste os pontos de controlo azuis para a ajustar à arcada dentária; a espessura e a projeção (AVG/MIP) definem-se na barra de ferramentas. A linha horizontal amarela é o corte axial; arraste-a para percorrer. Para recomeçar, clique em Desenhar arcada e marque a arcada ponto a ponto (duplo clique ou Enter para concluir, Escape para cancelar).',
   'help.crossTitle': 'Corte transversal',
   'help.crossBody': 'O corte transversal é perpendicular à arcada na linha azul da panorâmica. Arraste a linha para se deslocar ao longo da arcada; arraste as pegas redondas nas extremidades para inclinar o corte ao longo da arcada (±30°).',
   'help.implantTitle': 'Planeamento de implantes',

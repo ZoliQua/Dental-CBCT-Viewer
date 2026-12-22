@@ -188,7 +188,7 @@ panoramic and cross-section views.
 
 ### Arch curve (`core/archCurve`)
 `interpolateArchCurve`, `resampleByArcLength`, `computeCurveNormals`,
-`generateDefaultArchCurve` — Catmull-Rom arch-curve math.
+`generateDefaultArchCurve`, `finishDrawnArch` (clicked points → control points: drops duplicates, orders right → left) — Catmull-Rom arch-curve math.
 
 ### Registration accuracy (`core/registrationError`)
 `registrationAccuracy(fiducials, freMm, targets)` — the predicted target

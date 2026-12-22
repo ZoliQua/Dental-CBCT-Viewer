@@ -235,6 +235,14 @@ const da: Dict = {
   'arch.auto': 'Auto-bue',
   'arch.autoFailed': 'Buen kunne ikke estimeres her — rul den aksiale visning til et snit gennem tænderne / processus alveolaris, og prøv igen.',
   'arch.autoTitle': 'Estimér tandbuen ud fra scanningen (kan redigeres bagefter)',
+  'arch.draw': 'Tegn bue',
+  'arch.drawTitle': 'Ryd kurven og klik en ny i den aksiale visning, punkt for punkt',
+  'arch.drawHint': 'Klik langs buen, fra den ene ende til den anden',
+  'arch.drawCount': '{n} punkter',
+  'arch.drawUndo': 'Fjern sidste punkt',
+  'arch.drawFinish': 'Færdig',
+  'arch.drawFinishTitle': 'Erstat buekurven (dobbeltklik eller Enter)',
+  'arch.drawMin': 'Mindst {n} punkter',
 
   // Implant
   'implant.defaultName': 'Implantat {n}',
@@ -397,7 +405,7 @@ const da: Dict = {
   'help.layoutsTitle': 'Layouts',
   'help.layoutsBody': 'Skift layout fra topbjælken: »2D-visning« (ét snit med værktøjer på billedet), »3D-visning« (et 3D-volumen med koblet aksial, sagittal og koronal) og »Panoramavisning« (OPG med aksial, tværsnit og 3D). I panoramavisningen bytter knappen ⤢ i en lille rude den ind på den store plads — tryk på den i ruden, der blev flyttet ud, for at bytte tilbage. Gitterikonet konfigurerer, hvilke paneler 3D-visningen viser. Statuslinjens zoom følger den store visning.',
   'help.panoramicTitle': 'Panorama (OPG)',
-  'help.panoramicBody': 'Panoramabilledet rekonstrueres langs den røde buekurve, der er tegnet på den aksiale visning. Træk de blå kontrolpunkter, så de passer til tandbuen; slabbredde og projektion (AVG/MIP) indstilles i værktøjslinjen. Den gule vandrette linje er det aksiale snit; træk i den for at rulle.',
+  'help.panoramicBody': 'Panoramabilledet rekonstrueres langs den røde buekurve, der er tegnet på den aksiale visning. Træk de blå kontrolpunkter, så de passer til tandbuen; slabbredde og projektion (AVG/MIP) indstilles i værktøjslinjen. Den gule vandrette linje er det aksiale snit; træk i den for at rulle. For at starte forfra skal du klikke på Tegn bue og klikke buen punkt for punkt (dobbeltklik eller Enter for at afslutte, Escape for at annullere).',
   'help.crossTitle': 'Tværsnit',
   'help.crossBody': 'Tværsnittet står vinkelret på buen ved den blå linje på panoramaet. Træk linjen for at bevæge dig langs buen; træk de runde håndtag i enderne for at vippe snittet langs buen (±30°).',
   'help.implantTitle': 'Implantatplanlægning',

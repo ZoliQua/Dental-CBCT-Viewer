@@ -235,6 +235,14 @@ const sv: Dict = {
   'arch.auto': 'Auto-båge',
   'arch.autoFailed': 'Det gick inte att uppskatta bågen här — bläddra den axiala vyn till ett snitt genom tänderna / alveolarutskottet och försök igen.',
   'arch.autoTitle': 'Uppskatta tandbågen från undersökningen (kan redigeras efteråt)',
+  'arch.draw': 'Rita båge',
+  'arch.drawTitle': 'Rensa kurvan och klicka en ny i den axiala vyn, punkt för punkt',
+  'arch.drawHint': 'Klicka längs bågen, från ena änden till den andra',
+  'arch.drawCount': '{n} punkter',
+  'arch.drawUndo': 'Ta bort sista punkten',
+  'arch.drawFinish': 'Klar',
+  'arch.drawFinishTitle': 'Ersätt bågkurvan (dubbelklick eller Enter)',
+  'arch.drawMin': 'Minst {n} punkter',
 
   // Implant
   'implant.defaultName': 'Implantat {n}',
@@ -397,7 +405,7 @@ const sv: Dict = {
   'help.layoutsTitle': 'Layouter',
   'help.layoutsBody': 'Byt layout i det övre fältet: ”2D-vy” (ett enskilt snitt med verktyg i bilden), ”3D-vy” (en 3D-volym med kopplade axiala, sagittala och koronala vyer) och ”Panoramavy” (OPG med axial, tvärsnitt och 3D). I Panoramavyn flyttar ⤢-knappen i en liten ruta den till den stora platsen — tryck på den i rutan som flyttades ut för att byta tillbaka. Rutnätsikonen anger vilka paneler 3D-vyn visar. Statusfältets zoom följer den stora vyn.',
   'help.panoramicTitle': 'Panorama (OPG)',
-  'help.panoramicBody': 'Panoramabilden rekonstrueras längs den röda bågkurvan som ritats i den axiala vyn. Dra de blå kontrollpunkterna så att de följer tandbågen; skikttjocklek och projektion (AVG/MIP) ställs in i verktygsfältet. Den gula horisontella linjen är det axiala snittet; dra i den för att bläddra.',
+  'help.panoramicBody': 'Panoramabilden rekonstrueras längs den röda bågkurvan som ritats i den axiala vyn. Dra de blå kontrollpunkterna så att de följer tandbågen; skikttjocklek och projektion (AVG/MIP) ställs in i verktygsfältet. Den gula horisontella linjen är det axiala snittet; dra i den för att bläddra. För att börja om, klicka på Rita båge och klicka bågen punkt för punkt (dubbelklick eller Enter för att avsluta, Escape för att avbryta).',
   'help.crossTitle': 'Tvärsnitt',
   'help.crossBody': 'Tvärsnittet ligger vinkelrätt mot bågen vid den blå linjen i panoramat. Dra linjen för att förflytta dig längs bågen; dra de runda handtagen i ändarna för att luta snittet längs bågen (±30°).',
   'help.implantTitle': 'Implantatplanering',

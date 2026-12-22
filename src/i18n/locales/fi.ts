@@ -235,6 +235,14 @@ const fi: Dict = {
   'arch.auto': 'Automaattinen kaari',
   'arch.autoFailed': 'Kaarta ei voitu arvioida tässä — selaa aksiaalinäkymä hampaiden / alveoliharjanteen läpi kulkevaan leikkeeseen ja yritä uudelleen.',
   'arch.autoTitle': 'Arvioi hammaskaari kuvauksesta (muokattavissa jälkikäteen)',
+  'arch.draw': 'Piirrä kaari',
+  'arch.drawTitle': 'Tyhjennä käyrä ja napsauta uusi aksiaalinäkymään piste pisteeltä',
+  'arch.drawHint': 'Napsauta kaarta pitkin päästä päähän',
+  'arch.drawCount': '{n} pistettä',
+  'arch.drawUndo': 'Poista viimeinen piste',
+  'arch.drawFinish': 'Valmis',
+  'arch.drawFinishTitle': 'Korvaa kaarikäyrä (kaksoisnapsautus tai Enter)',
+  'arch.drawMin': 'Vähintään {n} pistettä',
 
   // Implant
   'implant.defaultName': 'Implantti {n}',
@@ -397,7 +405,7 @@ const fi: Dict = {
   'help.layoutsTitle': 'Asettelut',
   'help.layoutsBody': 'Vaihda asettelua yläpalkista: ”2D-näkymä” (yksi leike kuvaan liitetyin työkaluin), ”3D-näkymä” (3D-volyymi linkitetyin aksiaali-, sagittaali- ja koronaalinäkymin) ja ”Panoraamanäkymä” (OPG aksiaalisen, poikkileikkauksen ja 3D:n kanssa). Panoraamanäkymässä pienen ruudun ⤢-painike vaihtaa sen isoon paikkaan — paina sitä ulos siirtyneessä ruudussa vaihtaaksesi takaisin. Ruudukkokuvakkeesta valitaan, mitä paneeleja 3D-näkymä näyttää. Tilapalkin zoomaus seuraa isoa näkymää.',
   'help.panoramicTitle': 'Panoraama (OPG)',
-  'help.panoramicBody': 'Panoraamakuva rekonstruoidaan aksiaalinäkymään piirrettyä punaista kaarikäyrää pitkin. Sovita siniset ohjauspisteet hammaskaareen vetämällä; kerroksen paksuus ja projektio (AVG/MIP) asetetaan työkalupalkissa. Keltainen vaakaviiva on aksiaalinen leike; selaa vetämällä sitä.',
+  'help.panoramicBody': 'Panoraamakuva rekonstruoidaan aksiaalinäkymään piirrettyä punaista kaarikäyrää pitkin. Sovita siniset ohjauspisteet hammaskaareen vetämällä; kerroksen paksuus ja projektio (AVG/MIP) asetetaan työkalupalkissa. Keltainen vaakaviiva on aksiaalinen leike; selaa vetämällä sitä. Aloita alusta valitsemalla Piirrä kaari ja napsauttamalla kaari piste pisteeltä (kaksoisnapsautus tai Enter lopettaa, Escape peruuttaa).',
   'help.crossTitle': 'Poikkileikkaus',
   'help.crossBody': 'Poikkileikkaus on kohtisuorassa kaareen nähden panoraaman sinisen viivan kohdalla. Siirry kaarta pitkin vetämällä viivaa; kallista leikettä kaarta pitkin (±30°) vetämällä sen päiden pyöreitä kahvoja.',
   'help.implantTitle': 'Implanttisuunnittelu',
