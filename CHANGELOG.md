@@ -24,6 +24,20 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
   `.zip` and `.ct`. 10 tests on synthetic data and an end-to-end test; a
   synthetic 450-slice, 600 × 600 export opens in about 2.5 s.
 
+### Fixed
+
+- **Nerve and sinus tracings follow the arch curve.** A tracing is clicked on
+  the panoramic, i.e. on the surface swept by the arch, but it was kept at the
+  world position of the moment it was drawn. Editing the curve afterwards (a
+  control point dragged, *Auto arch*) left it on the old surface: shifted
+  along the arch on the new panoramic (up to ~150 px after *Auto arch* on the
+  bundled sample) and off the panoramic surface in 3D. Every point now keeps
+  its arch position and height (and any buccolingual offset) when the curve
+  changes, in the same state update, so the panoramic is still recomputed
+  once. Plans load as saved; implants are unchanged. New
+  `core/anatomyAnchor.ts`; 7 tests, including a reprojection within one
+  voxel and an A → B → A round trip.
+
 ## [1.5.0] — 2026-11-23
 
 ### Added
