@@ -13,6 +13,10 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import dts from 'vite-plugin-dts';
 import path from 'path';
+import { fileURLToPath } from 'url';
+
+// ESM config: no CommonJS __dirname (Vite's native config loader rejects it).
+const root = path.dirname(fileURLToPath(import.meta.url));
 
 // Bare imports that must NOT be bundled (resolved from the consumer's deps).
 const externalRe: RegExp[] = [
@@ -30,11 +34,11 @@ export default defineConfig({
     dts({ entryRoot: 'src', include: ['src'], outDir: 'dist', insertTypesEntry: true }),
   ],
   resolve: {
-    alias: { '@': path.resolve(__dirname, './src') },
+    alias: { '@': path.resolve(root, './src') },
   },
   worker: {
     format: 'es',
-    rollupOptions: { external: ['@icr/polyseg-wasm'] },
+    rolldownOptions: { external: ['@icr/polyseg-wasm'] },
   },
   build: {
     outDir: 'dist',
@@ -45,12 +49,12 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       entry: {
-        index: path.resolve(__dirname, 'src/index.ts'),
-        core: path.resolve(__dirname, 'src/core.ts'),
+        index: path.resolve(root, 'src/index.ts'),
+        core: path.resolve(root, 'src/core.ts'),
       },
       formats: ['es'],
     },
-    rollupOptions: {
+    rolldownOptions: {
       external: (id) => externalRe.some((re) => re.test(id)),
       output: {
         entryFileNames: '[name].js',
