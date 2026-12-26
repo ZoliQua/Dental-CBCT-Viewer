@@ -386,7 +386,9 @@ export function ArchCurveEditor() {
             ))}
           </svg>
         </div>
-        <div role="toolbar" aria-label={t('arch.draw')} className="absolute top-2 left-2 right-2 flex flex-wrap items-center gap-1.5">
+        {/* top-8: below the view-name label (OrientationLabel, top-1), which
+            these buttons would otherwise cover in a small pane. */}
+        <div role="toolbar" aria-label={t('arch.draw')} className="absolute top-8 left-2 right-2 flex flex-wrap items-center gap-1.5">
           <span className="px-2 py-1 rounded text-xs bg-slate-800/70 text-white backdrop-blur-sm" aria-live="polite">
             {count === 0 ? t('arch.drawHint') : t('arch.drawCount', { n: count })}
           </span>
@@ -414,7 +416,8 @@ export function ArchCurveEditor() {
 
   return (
     <div ref={containerRef} className="absolute inset-0" style={{ zIndex: 10, pointerEvents: 'none' }}>
-      <div className="absolute top-2 left-2 flex flex-wrap gap-1.5" style={{ pointerEvents: 'auto' }}>
+      {/* top-8: below the view-name label (OrientationLabel, top-1). */}
+      <div className="absolute top-8 left-2 flex flex-wrap gap-1.5" style={{ pointerEvents: 'auto' }}>
         <button
           type="button"
           onClick={handleAutoArch}
