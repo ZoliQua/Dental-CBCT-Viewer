@@ -69,6 +69,10 @@ export default defineConfig({
       '@cornerstonejs/tools',
       '@cornerstonejs/dicom-image-loader',
       'dicom-parser',
+      // Pulled in lazily by the dicom-image-loader's worker bridge. Without it
+      // a cold dev server discovers it on the first scan load, re-optimizes
+      // and reloads the page mid-load (the first e2e test then fails).
+      'comlink',
     ],
   },
 });
