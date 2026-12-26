@@ -13,6 +13,8 @@ import {
   trilinear,
   buildUniformCurve,
   computeCrossSection,
+  sliceVoxelAccessor,
+  type SlicePixels,
   type Point2,
   type CPRResult,
   type VolumeSamplingData,
@@ -30,6 +32,44 @@ export interface CPRParams {
 }
 
 // ── Helpers ────────────────────────────────────────────────────
+
+/** The parts of a Cornerstone image volume the voxel reader needs. */
+export interface ReadableVolume {
+  dimensions: Types.Point3 | readonly number[];
+  imageIds?: string[];
+  voxelManager: {
+    getAtIJK: (i: number, j: number, k: number) => unknown;
+    numberOfComponents?: number;
+  };
+}
+
+/**
+ * Voxel reader for a volume in the Cornerstone cache.
+ *
+ * Every volume this app builds (DICOM series, sample, GALILEOS, OneVolume) is
+ * an image volume: one cached image per slice, `imageIds[k]` being slice k.
+ * For those the reader goes straight to each slice's pixel array
+ * (`sliceVoxelAccessor`), which is what makes the panoramic and the other
+ * whole-volume passes fast. A volume of another shape (multi-component, or a
+ * slice count not matching `imageIds`) keeps the generic `getAtIJK`.
+ *
+ * @example
+ * const getVoxel = voxelReader(cache.getVolume(volumeId) as Types.IImageVolume);
+ * const hu = getVoxel(i, j, k); // same value as voxelManager.getAtIJK(i, j, k)
+ */
+export function voxelReader(volume: ReadableVolume): (i: number, j: number, k: number) => number {
+  const vm = volume.voxelManager;
+  const generic = (i: number, j: number, k: number) => vm.getAtIJK(i, j, k) as number;
+  const dims = [volume.dimensions[0], volume.dimensions[1], volume.dimensions[2]] as [number, number, number];
+  const imageIds = volume.imageIds;
+  if (!imageIds || imageIds.length !== dims[2] || (vm.numberOfComponents ?? 1) !== 1) return generic;
+
+  // A single image's getScalarData() returns its own pixel array (no copy) —
+  // the very array `getAtIJK` reads through `getAtIndex`.
+  const sliceAt = (k: number) =>
+    cache.getImage(imageIds[k])?.voxelManager?.getScalarData() as SlicePixels | undefined;
+  return sliceVoxelAccessor(dims, sliceAt, generic);
+}
 
 export function getVolumeData(volumeId: string): VolumeSamplingData | null {
   const volume = cache.getVolume(volumeId) as Types.IImageVolume | undefined;
@@ -55,8 +95,8 @@ export function getVolumeData(volumeId: string): VolumeSamplingData | null {
     }
   }
 
-  const vm = volume.voxelManager;
-  const getVoxel = (i: number, j: number, k: number) => vm.getAtIJK(i, j, k) as number;
+  const { voxelManager, imageIds } = volume;
+  const getVoxel = voxelReader({ dimensions: dims, imageIds, voxelManager });
 
   const z0 = origin[2];
   const z1 = origin[2] + (dims[2] - 1) * spacing[2];

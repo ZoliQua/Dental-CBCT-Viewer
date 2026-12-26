@@ -30,6 +30,75 @@ export interface VolumeSamplingData {
   vSpacing: number;
 }
 
+// ── Direct voxel access ────────────────────────────────────────
+
+/** One slice's pixels, row-major: pixel (i, j) is at `i + j * width`. */
+export type SlicePixels = ArrayLike<number>;
+
+/**
+ * A `getVoxel` that reads straight from per-slice pixel arrays.
+ *
+ * Why: a volume built from image ids keeps one pixel array per slice, and
+ * Cornerstone's generic `voxelManager.getAtIJK` finds the slice by id in the
+ * image cache and allocates on every call. That is fine for a probe, but a
+ * panoramic reads tens of millions of voxels (8 per trilinear sample), and the
+ * per-call overhead ends up dominating the whole computation. Here the slice
+ * array is resolved once per `k` and the voxel is a plain array index.
+ *
+ * Same values as `fallback` by construction: voxel (i, j, k) is
+ * `sliceAt(k)[i + j * dims[0]]` — the slice-major, row-major layout of a
+ * Cornerstone image volume (k indexes `imageIds`, j is the row, i the column),
+ * with the raw stored value (no rescale: signed / unsigned as the image
+ * stores it, exactly what `getAtIJK` returns).
+ *
+ * Anything the fast path cannot vouch for goes to `fallback`, unchanged:
+ * a slice `sliceAt` cannot supply (not loaded yet, evicted) or of the wrong
+ * length, and non-integer or out-of-range indices.
+ *
+ * Slices are resolved lazily and remembered for the accessor's lifetime, so
+ * build a fresh accessor per computation (as `getVolumeData` does) rather
+ * than keeping one across volume reloads.
+ *
+ * @example
+ * const getVoxel = sliceVoxelAccessor(
+ *   [cols, rows, imageIds.length],
+ *   (k) => cache.getImage(imageIds[k])?.voxelManager?.getScalarData(),
+ *   (i, j, k) => volume.voxelManager.getAtIJK(i, j, k) as number,
+ * );
+ */
+export function sliceVoxelAccessor(
+  dims: [number, number, number],
+  sliceAt: (k: number) => SlicePixels | null | undefined,
+  fallback: (i: number, j: number, k: number) => number,
+): (i: number, j: number, k: number) => number {
+  const [width, height, depth] = dims;
+  const perSlice = width * height;
+  // undefined = not looked up yet; null = looked up, use the fallback.
+  const slices: (SlicePixels | null | undefined)[] = new Array(depth);
+
+  const resolve = (k: number): SlicePixels | null => {
+    let pixels: SlicePixels | null | undefined = null;
+    try {
+      pixels = sliceAt(k);
+    } catch {
+      pixels = null;
+    }
+    return pixels && pixels.length === perSlice ? pixels : null;
+  };
+
+  return (i, j, k) => {
+    // `(x | 0) === x` rejects fractions and NaN; the range checks keep every
+    // index inside its own slice (a too-large i would otherwise silently read
+    // the next row).
+    if ((k | 0) === k && k >= 0 && k < depth && (i | 0) === i && i >= 0 && i < width && (j | 0) === j && j >= 0 && j < height) {
+      let pixels = slices[k];
+      if (pixels === undefined) pixels = slices[k] = resolve(k);
+      if (pixels !== null) return pixels[i + j * width];
+    }
+    return fallback(i, j, k);
+  };
+}
+
 // ── Trilinear interpolation ────────────────────────────────────
 
 /**

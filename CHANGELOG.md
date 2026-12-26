@@ -37,6 +37,21 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
   moved. New `core/anatomyAnchor.ts`; 8 tests, including a reprojection
   within one voxel and an A → B → A round trip.
 
+### Changed
+
+- **The panoramic and the cross-sections compute about 5× faster.** Every
+  voxel used to be read through Cornerstone's generic `getAtIJK`, which looks
+  the slice up in the image cache and allocates on each call — a panoramic
+  reads tens of millions of voxels, so that overhead was most of its cost.
+  The volume sampler now reads each slice's pixel array directly (new
+  `sliceVoxelAccessor` in `/core`), with the same values bit for bit, and
+  falls back to `getAtIJK` for any slice it cannot reach. On a synthetic
+  600 × 600 × 450 volume (10 mm MIP slab) a panoramic went from 3.0 s to
+  0.59 s in Node (`tests/cprVoxelAccess.bench.ts`), and from 4.2–5.4 s to
+  0.55–0.85 s in Chrome. Arch detection, bone quality, the metal sweep and the
+  3D slice planes use the same sampler and speed up too. 13 tests, against the
+  real Cornerstone voxel manager.
+
 ## [1.5.0] — 2026-11-23
 
 ### Added

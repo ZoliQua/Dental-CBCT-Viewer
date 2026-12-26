@@ -184,7 +184,10 @@ CBCT gray values are uncalibrated — treat as indicative, not true HU.
 ### CPR sampling (`core/cprMath`)
 `trilinear`, `buildUniformCurve`, `computeCrossSection` and the
 `VolumeSamplingData` type — the curved-planar-reformation math behind the
-panoramic and cross-section views.
+panoramic and cross-section views. `sliceVoxelAccessor(dims, sliceAt, fallback)`
+builds a fast `getVoxel` over one pixel array per slice (the layout of a
+Cornerstone image volume), deferring to `fallback` for any slice it cannot
+supply.
 
 ### Arch curve (`core/archCurve`)
 `interpolateArchCurve`, `resampleByArcLength`, `computeCurveNormals`,
