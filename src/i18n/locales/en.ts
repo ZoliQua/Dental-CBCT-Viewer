@@ -235,6 +235,14 @@ const en: Dict = {
   'arch.auto': 'Auto arch',
   'arch.autoFailed': 'Could not estimate the arch here — scroll the axial view to a slice through the teeth / alveolar ridge and try again.',
   'arch.autoTitle': 'Estimate the dental arch from the scan (editable afterwards)',
+  'arch.draw': 'Draw arch',
+  'arch.drawTitle': 'Clear the curve and click a new one on the axial view, point by point',
+  'arch.drawHint': 'Click along the arch, from one end to the other',
+  'arch.drawCount': '{n} points',
+  'arch.drawUndo': 'Remove last point',
+  'arch.drawFinish': 'Finish',
+  'arch.drawFinishTitle': 'Replace the arch curve (double-click or Enter)',
+  'arch.drawMin': 'At least {n} points',
 
   // Implant
   'implant.defaultName': 'Implant {n}',
@@ -397,7 +405,7 @@ const en: Dict = {
   'help.layoutsTitle': 'Layouts',
   'help.layoutsBody': 'Switch layout from the top bar: “2D view” (a single slice with on-image tools), “3D view” (a 3D volume with linked axial, sagittal and coronal) and “Panoramic view” (the OPG with axial, cross-section and 3D). In the Panoramic view the ⤢ button in a small pane swaps it into the big slot — press it on the pane that moved out to swap back. The grid icon configures which panels the 3D view shows. The status bar’s Zoom follows the big view.',
   'help.panoramicTitle': 'Panoramic (OPG)',
-  'help.panoramicBody': 'The panoramic image is reconstructed along the red arch curve drawn on the axial view. Drag the blue control points to fit the dental arch; the slab width and projection (AVG/MIP) are set in the toolbar. The yellow horizontal line is the axial slice; drag it to scroll.',
+  'help.panoramicBody': 'The panoramic image is reconstructed along the red arch curve drawn on the axial view. Drag the blue control points to fit the dental arch; the slab width and projection (AVG/MIP) are set in the toolbar. The yellow horizontal line is the axial slice; drag it to scroll. To start over, click Draw arch and click the arch point by point (double-click or Enter to finish, Escape to cancel).',
   'help.crossTitle': 'Cross-section',
   'help.crossBody': 'The cross-section is perpendicular to the arch at the blue line on the panoramic. Drag the line to move along the arch; drag the round handles at its ends to tilt the cut along the arch (±30°).',
   'help.implantTitle': 'Implant planning',

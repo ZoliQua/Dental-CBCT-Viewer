@@ -235,6 +235,14 @@ const cs: Dict = {
   'arch.auto': 'Auto oblouk',
   'arch.autoFailed': 'Oblouk zde nelze odhadnout — posuňte axiální zobrazení na řez procházející zuby / alveolárním výběžkem a zkuste to znovu.',
   'arch.autoTitle': 'Odhadnout zubní oblouk ze snímku (poté lze upravit)',
+  'arch.draw': 'Nakreslit oblouk',
+  'arch.drawTitle': 'Smazat křivku a naklikat novou v axiálním zobrazení, bod po bodu',
+  'arch.drawHint': 'Klikejte podél oblouku, od jednoho konce ke druhému',
+  'arch.drawCount': 'Body: {n}',
+  'arch.drawUndo': 'Odebrat poslední bod',
+  'arch.drawFinish': 'Dokončit',
+  'arch.drawFinishTitle': 'Nahradit křivku oblouku (dvojklik nebo Enter)',
+  'arch.drawMin': 'Alespoň {n} body',
 
   // Implant
   'implant.defaultName': 'Implantát {n}',
@@ -397,7 +405,7 @@ const cs: Dict = {
   'help.layoutsTitle': 'Rozložení',
   'help.layoutsBody': 'Rozložení přepnete v horní liště: „2D zobrazení“ (jeden řez s nástroji v obraze), „3D zobrazení“ (3D objem s propojeným axiálním, sagitálním a koronálním řezem) a „Panoramatické zobrazení“ (OPG s axiálním, příčným řezem a 3D). V panoramatickém zobrazení tlačítko ⤢ v malém panelu přesune tento panel na velkou pozici — stiskem na panelu, který se vysunul, je prohodíte zpět. Ikona mřížky určuje, které panely 3D zobrazení ukazuje. Zvětšení ve stavové liště odpovídá velkému zobrazení.',
   'help.panoramicTitle': 'Panorama (OPG)',
-  'help.panoramicBody': 'Panoramatický obraz je rekonstruován podél červené křivky oblouku zakreslené na axiálním řezu. Tažením modrých kontrolních bodů ji přizpůsobte zubnímu oblouku; šířka vrstvy a projekce (AVG/MIP) se nastavují v nástrojové liště. Žlutá vodorovná čára je axiální řez; tažením jím listujete.',
+  'help.panoramicBody': 'Panoramatický obraz je rekonstruován podél červené křivky oblouku zakreslené na axiálním řezu. Tažením modrých kontrolních bodů ji přizpůsobte zubnímu oblouku; šířka vrstvy a projekce (AVG/MIP) se nastavují v nástrojové liště. Žlutá vodorovná čára je axiální řez; tažením jím listujete. Chcete-li začít znovu, klikněte na Nakreslit oblouk a naklikejte oblouk bod po bodu (dvojklik nebo Enter pro dokončení, Escape pro zrušení).',
   'help.crossTitle': 'Příčný řez',
   'help.crossBody': 'Příčný řez je kolmý k oblouku v místě modré čáry na panoramatu. Tažením čáry se posouváte podél oblouku; tažením kulatých úchytů na jejích koncích řez nakloníte podél oblouku (±30°).',
   'help.implantTitle': 'Plánování implantátů',

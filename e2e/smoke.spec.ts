@@ -113,3 +113,44 @@ test('opens a ZIP archive of DICOM slices, whatever its extension', async ({ pag
   await expect(page.locator('[data-vp]').first()).toBeVisible();
   expect(errors, `unexpected page errors:\n${errors.join('\n')}`).toEqual([]);
 });
+
+test('draws a new arch point by point, and Escape keeps the old one', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+
+  await page.goto('/');
+  await page.getByTestId('load-sample').click();
+  await expect(page.getByText('CBCT sample', { exact: false }).first()).toBeVisible({ timeout: 60_000 });
+  await page.getByRole('button', { name: 'Panoramic view' }).click();
+
+  // The editor sits on the axial pane, next to the axial viewport.
+  const axialPane = page.locator('[data-vp="AXIAL"]').locator('..');
+  const handles = axialPane.locator('svg circle[r="7"]');
+  await expect(handles).toHaveCount(9); // the default arch
+
+  const draw = page.getByRole('button', { name: /Draw arch/i });
+  const box = (await axialPane.boundingBox())!;
+  const at = (fx: number, fy: number) => ({ x: box.x + box.width * fx, y: box.y + box.height * fy });
+
+  // Escape abandons a drawing and leaves the existing arch as it was.
+  await draw.click();
+  await expect(page.getByTestId('arch-draw')).toBeVisible();
+  await page.mouse.click(at(0.3, 0.6).x, at(0.3, 0.6).y);
+  await page.keyboard.press('Escape');
+  await expect(page.getByTestId('arch-draw')).toHaveCount(0);
+  await expect(handles).toHaveCount(9);
+
+  // Four clicks, the last one a double-click that finishes the arch.
+  await draw.click();
+  const finish = page.getByRole('button', { name: 'Finish' });
+  await expect(finish).toBeDisabled();
+  for (const [fx, fy] of [[0.7, 0.65], [0.6, 0.4], [0.4, 0.4]] as const) {
+    await page.mouse.click(at(fx, fy).x, at(fx, fy).y);
+  }
+  await expect(page.getByText('3 points')).toBeVisible();
+  await page.mouse.dblclick(at(0.3, 0.65).x, at(0.3, 0.65).y);
+  await expect(page.getByTestId('arch-draw')).toHaveCount(0);
+  await expect(handles).toHaveCount(4);
+
+  expect(errors, `unexpected page errors:\n${errors.join('\n')}`).toEqual([]);
+});
