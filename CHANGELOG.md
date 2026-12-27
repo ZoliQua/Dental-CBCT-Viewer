@@ -62,6 +62,73 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
   3D slice planes use the same sampler and speed up too. 13 tests, against the
   real Cornerstone voxel manager.
 
+- **Cornerstone3D 5 (5.29.8) and vtk.js 36 (36.4.1)**, from Cornerstone3D 2 and
+  vtk.js 32. Supersedes Dependabot #29 and #32. vtk.js is pinned to the exact
+  version Cornerstone 5 pins, so there is a single copy of it (the vtk.js 38
+  Dependabot proposed would have added a second). HU values, geometry, slice
+  order and measurements are unchanged: the same real CBCT studies give the
+  same world coordinates (to 3 µm), the same lengths and the same panoramic
+  timings as before. Metadata is now read by `@cornerstonejs/metadata`
+  (`@dcmjs-org/core`), a new dependency of the npm package, kept external so
+  that it is the same copy Cornerstone uses. The Cornerstone chunk
+  grows from 0.9 to 2.0 MB (573 KB gzip) and vtk.js from 1.0 to 1.5 MB
+  (390 KB gzip); the landing page loads neither.
+- **Vite 8 (Rolldown)** with `@vitejs/plugin-react` 6. Supersedes Dependabot
+  #27. Chunks are split by priority groups so that the landing page still
+  preloads only React, the DICOM reader and the i18n code.
+- **The 3D view's slice planes are plain translucent planes.** With vtk.js 32
+  the CT texture on them never showed; vtk.js 36 shows it and the textured
+  planes hid the volume behind them. They now look as they always did. A
+  textured plane that blends with the volume is on the roadmap.
+- **Cornerstone's image-quality label** (loading / reduced / lossy) is kept,
+  as a safety signal, under each view's title. The 3D view's permanent
+  "reduced resolution" label is hidden: the volume rendering is a preview,
+  never used for measurements.
+- **All views use a plain linear window.** Cornerstone 5 honours a file's VOI
+  LUT function (for example SIGMOID) or VOI LUT sequence; the MPR views are
+  now told to window linearly like the panoramic and the cross-section, so
+  the same W/L numbers look the same in every view. The window from the file
+  no longer overrides the viewer's W/L when a study opens.
+
+### Fixed
+
+- **Series whose character set is written as "utf-8"** (a Dentium export, for
+  one) failed to load under Cornerstone 5. Non-standard labels (`utf-8`,
+  `utf8`, `latin1`, `latin2`, `iso-8859-1/2`, `windows-1250/1252`) are now
+  accepted as their standard terms.
+- **Names and descriptions are decoded with the file's character set.** Only
+  `ISO_IR 192` was read as UTF-8; Latin-2 (`ISO_IR 101`: ő, ű, ł, č…),
+  the other ISO 8859 terms, GB18030 and the non-standard labels above showed
+  garbled characters in the series list and the report.
+- **A volume with an unreadable slice no longer opens.** Cornerstone reports
+  only the last slice's status, so a slice failing in the middle of a series
+  went unnoticed and read as 0 HU, a false soft-tissue band in the panoramic,
+  the cross-section and the bone-quality readout. The load now fails with
+  the number of slices that could not be read.
+- **HU readings on GPUs without float textures.** When the rescale is not an
+  integer and the GPU cannot render float textures (common on phones),
+  Cornerstone keeps the stored values. Bone quality, metal detection and the
+  panoramic / cross-section windowing now apply the slope and intercept to
+  such slices.
+- **Slices of an open study stay in memory.** Slices loaded after the volume
+  was created were not tied to it, so with several large studies open the
+  image cache could drop slices of one in view.
+- **Compressed series in the dev server.** JPEG-LS, JPEG 2000 and HTJ2K series
+  failed to load under `npm run dev` (the production build was not
+  affected). Checked bit for bit against the original pixels for RLE,
+  JPEG-LS and JPEG 2000.
+- **Closing a study removes its volume from every view** before the volume
+  is released, instead of leaving actors that point at freed memory.
+
+### Security
+
+- **A loaded plan is checked more strictly.** Anatomy markers must be a nerve
+  or a sinus, and every colour must be a `#rrggbb` value; anything else falls
+  back to the default.
+- `npm audit fix` (no `--force`): jsPDF's `@babel/runtime` updated. The 6
+  moderate advisories left are in fflate (through vtk.js) and uuid (through
+  Cornerstone), neither reachable from this app.
+
 ## [1.5.0] — 2026-11-23
 
 ### Added
