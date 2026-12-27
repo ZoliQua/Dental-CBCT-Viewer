@@ -1,9 +1,9 @@
 /**
  * Syncs orthogonal CT slice-plane meshes into the Cornerstone VOLUME_3D scene,
- * so the axial/sagittal/coronal slices appear as textured planes intersecting
- * the 3D volume (voxel-viewer style). Renders nothing itself.
+ * so the axial/sagittal/coronal slice positions appear as translucent planes
+ * intersecting the 3D volume (voxel-viewer style). Renders nothing itself.
  *
- * The planes are textured vtkActor meshes (see core/slice3D) — safe alongside
+ * The planes are plain vtkActor meshes (see core/slice3D) — safe alongside
  * the volume ray-caster. E1: shown at their center; E2: each plane follows its
  * MPR viewport's current slice (one-way MPR → 3D), rebuilding only on change.
  */
@@ -11,7 +11,6 @@
 import { useEffect, useRef } from 'react';
 import { getRenderingEngine, Enums, type Types } from '@cornerstonejs/core';
 import { useViewer } from '@/context/ViewerContext';
-import { useDebouncedValue } from '@/hooks/useDebouncedValue';
 import { RENDERING_ENGINE_ID, VP_3D, VP_AXIAL, VP_SAGITTAL, VP_CORONAL } from '@/core/constants';
 import { getVolumeData } from '@/core/cprEngine';
 import {
@@ -39,9 +38,6 @@ export function Slice3DActors({
   indexOverride?: Partial<Record<SliceAxis, number>>;
 }) {
   const { state } = useViewer();
-  // A W/L drag dispatches on every VOI event; each rebuild re-samples three
-  // slice textures on the CPU and re-uploads them, so follow it once it settles.
-  const windowLevel = useDebouncedValue(state.windowLevel, 150);
   const addedRef = useRef<string[]>([]);
 
   useEffect(() => {
@@ -60,7 +56,6 @@ export function Slice3DActors({
       const vd = state.volumeId ? getVolumeData(state.volumeId) : null;
       if (vd) {
         vi = {
-          getVoxel: vd.getVoxel,
           dims: vd.dims,
           spacing: [1 / vd.invSx, 1 / vd.invSy, 1 / vd.invSz],
           origin: vd.origin,
@@ -74,7 +69,6 @@ export function Slice3DActors({
       return;
     }
 
-    const voi = { wc: windowLevel.wc, ww: windowLevel.ww };
     const activeAxes = SLICE_AXES.filter((a) => axes[a]);
     if (!activeAxes.length) return;
     const indexByAxis: Partial<Record<SliceAxis, number>> = {};
@@ -88,7 +82,7 @@ export function Slice3DActors({
     };
 
     const addAxis = (axis: SliceAxis, index: number) => {
-      const actor = buildSliceActor(vi!, axis, index, voi, state.display.sliceOpacity);
+      const actor = buildSliceActor(vi!, axis, index, state.display.sliceOpacity);
       const uid = `slice3d:${axis}`;
       viewport.addActor({ uid, actor });
       addedRef.current.push(uid);
@@ -145,7 +139,7 @@ export function Slice3DActors({
         addedRef.current = [];
       }
     };
-  }, [axes, indexOverride, windowLevel, state.volumeId, state.layoutMode, state.panel, state.display.sliceOpacity, preset, rebuildKey]);
+  }, [axes, indexOverride, state.volumeId, state.layoutMode, state.panel, state.display.sliceOpacity, preset, rebuildKey]);
 
   return null;
 }

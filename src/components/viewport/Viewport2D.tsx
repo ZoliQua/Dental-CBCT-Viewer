@@ -1,5 +1,5 @@
 import { useEffect, useRef, useCallback } from 'react';
-import { getRenderingEngine, Enums } from '@cornerstonejs/core';
+import { getRenderingEngine, Enums, type Types } from '@cornerstonejs/core';
 import { useViewer } from '@/context/ViewerContext';
 import { setupTools, addViewportToToolGroup } from '@/core/toolManager';
 import { RENDERING_ENGINE_ID, VIEWPORT_ID } from '@/core/constants';
@@ -47,7 +47,7 @@ export function Viewport2D() {
     const onStackNewImage = (evt: Event) => {
       const detail = (evt as CustomEvent).detail;
       if (detail?.imageIdIndex !== undefined) {
-        const vp = engine.getStackViewports().find((v) => v.id === VIEWPORT_ID);
+        const vp = engine.getViewport(VIEWPORT_ID) as Types.IStackViewport | undefined;
         const total = vp?.getImageIds()?.length ?? 0;
         dispatch({ type: 'SET_SLICE_INFO', payload: { index: detail.imageIdIndex, total } });
       }
@@ -85,9 +85,7 @@ export function Viewport2D() {
     );
     if (!series || series.imageIds.length === 0) return;
 
-    const viewport = engine.getStackViewports().find(
-      (vp) => vp.id === VIEWPORT_ID,
-    );
+    const viewport = engine.getViewport(VIEWPORT_ID) as Types.IStackViewport | undefined;
     if (!viewport) return;
 
     let cancelled = false;
@@ -120,7 +118,7 @@ export function Viewport2D() {
   const handleJumpToSlice = useCallback((index: number) => {
     const engine = getRenderingEngine(RENDERING_ENGINE_ID);
     if (!engine) return;
-    const viewport = engine.getStackViewports().find((vp) => vp.id === VIEWPORT_ID);
+    const viewport = engine.getViewport(VIEWPORT_ID) as Types.IStackViewport | undefined;
     if (!viewport) return;
     viewport.setImageIdIndex(index);
     viewport.render();

@@ -73,6 +73,10 @@ export default defineConfig({
       '@cornerstonejs/core',
       '@cornerstonejs/tools',
       '@cornerstonejs/dicom-image-loader',
+      '@cornerstonejs/metadata',
+      // Optimised in the same pass as @cornerstonejs/metadata so both share
+      // one copy: src/core/dicomCharset.ts registers into its module state.
+      '@dcmjs-org/core',
       'dicom-parser',
       // Pulled in lazily by the dicom-image-loader's worker bridge. Without it
       // a cold dev server discovers it on the first scan load, re-optimizes

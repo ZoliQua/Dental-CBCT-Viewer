@@ -250,7 +250,11 @@ export function buildScanActor(pd: any, colorHex: string, opacity: number, trans
   const [r, g, b] = hexToRgb(colorHex);
   prop.setColor(r, g, b);
   prop.setOpacity(opacity);
-  if (transform && transform.length === 16) actor.setUserMatrix(transform);
+  // vtk copies the 16 values (mat4.copy), so a plain column-major array works;
+  // its typings ask for a gl-matrix mat4.
+  if (transform && transform.length === 16) {
+    actor.setUserMatrix(transform as unknown as Parameters<typeof actor.setUserMatrix>[0]);
+  }
   return actor;
 }
 

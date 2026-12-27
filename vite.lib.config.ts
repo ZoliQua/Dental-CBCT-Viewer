@@ -23,6 +23,8 @@ const externalRe: RegExp[] = [
   /^react($|\/)/,
   /^react-dom($|\/)/,
   /^@cornerstonejs\//,
+  // One shared copy with @cornerstonejs/metadata (see src/core/dicomCharset.ts).
+  /^@dcmjs-org\//,
   /^@kitware\/vtk\.js($|\/)/,
   /^jspdf($|\/)/,
   /^dicom-parser($|\/)/,

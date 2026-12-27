@@ -5,7 +5,7 @@
  * and each study can be removed (closed) with its ✕.
  */
 import { useRef, useState, type ChangeEvent } from 'react';
-import { cache } from '@cornerstonejs/core';
+import { releaseVolume } from '@/core/volumeBuilder';
 import { useViewer } from '@/context/ViewerContext';
 import { useI18n } from '@/i18n/I18nContext';
 import { useDicomLoader } from '@/hooks/useDicomLoader';
@@ -66,9 +66,7 @@ export function StudyTree() {
       study.studyInstanceUID === activeStudyUid
         ? state.volumeId
         : state.studyPlans[study.studyInstanceUID]?.volumeId ?? null;
-    if (volumeId) {
-      try { cache.removeVolumeLoadObject(volumeId); } catch { /* already gone */ }
-    }
+    if (volumeId) releaseVolume(volumeId);
     dispatch({ type: 'REMOVE_STUDY', payload: study.studyInstanceUID });
   };
 

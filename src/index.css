@@ -6,3 +6,32 @@
   width: 100%;
   height: 100%;
 }
+
+/*
+ * Cornerstone's fidelity label ("Low Fidelity" when a volume is shown at
+ * reduced resolution, "Transient Low Fidelity" while loading or during
+ * interactive level of detail). It is a safety signal, so it stays on. Its
+ * inline style puts it top-right, over our patient/date header; move it under
+ * the view name instead.
+ */
+.fi-root {
+  top: 32px !important;
+  right: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 5 !important;
+}
+/*
+ * The 3D volume render always reports its interactive level of detail
+ * ("lod"), at every quality setting, so the label never leaves the 3D view.
+ * Hide only that state there: data shown at reduced resolution ("lossy") or
+ * still loading keeps the label, in every view.
+ */
+[data-vp="3D"] .fi-root[data-state="lod"] {
+  display: none;
+}
+.fi-root .fi-details {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}

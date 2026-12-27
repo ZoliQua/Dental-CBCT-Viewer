@@ -34,7 +34,8 @@ export function CrossSection3DActor({ enabled = true }: { enabled?: boolean } = 
     if (!viewport) return;
 
     const remove = () => {
-      try { viewport.removeActors([UID]); } catch { /* viewport gone */ }
+      // Only when present: Cornerstone 5 warns on removing an unknown actor.
+      try { if (viewport.getActor(UID)) viewport.removeActors([UID]); } catch { /* viewport gone */ }
     };
     remove(); // replace any previous marker
 

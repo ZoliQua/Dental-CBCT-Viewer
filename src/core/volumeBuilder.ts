@@ -1,4 +1,4 @@
-import { volumeLoader, setVolumesForViewports, type Types } from '@cornerstonejs/core';
+import { volumeLoader, setVolumesForViewports, getRenderingEngines, cache, type Types } from '@cornerstonejs/core';
 import { VOLUME_ID_PREFIX } from './constants';
 
 let volumeCounter = 0;
@@ -35,4 +35,25 @@ export async function setVolumeOnViewports(
   viewportIds: string[],
 ): Promise<void> {
   await setVolumesForViewports(renderingEngine, [{ volumeId }], viewportIds);
+}
+
+/**
+ * Drops a volume from the Cornerstone cache. Any viewport still showing it
+ * loses its actor first: Cornerstone 5 expects the actors to go before the
+ * cached volume they read from.
+ */
+export function releaseVolume(volumeId: string): void {
+  for (const engine of getRenderingEngines() ?? []) {
+    for (const vp of engine.getViewports()) {
+      const uids = (vp.getActors() ?? [])
+        .filter((a) => a.referencedId === volumeId)
+        .map((a) => a.uid);
+      if (!uids.length) continue;
+      try {
+        if ('removeVolumeActors' in vp) (vp as Types.IVolumeViewport).removeVolumeActors(uids);
+        else vp.removeActors(uids);
+      } catch { /* viewport already torn down */ }
+    }
+  }
+  try { cache.removeVolumeLoadObject(volumeId); } catch { /* not cached */ }
 }

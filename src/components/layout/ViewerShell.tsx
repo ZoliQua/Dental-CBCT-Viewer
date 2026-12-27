@@ -8,7 +8,7 @@ import { WindowLevelSync } from '@/components/viewport/WindowLevelSync';
 import { useViewer } from '@/context/ViewerContext';
 import { useI18n } from '@/i18n/I18nContext';
 import { setupTools, setActiveTool } from '@/core/toolManager';
-import { createVolume } from '@/core/volumeBuilder';
+import { createVolume, releaseVolume } from '@/core/volumeBuilder';
 import { revokeAllBlobUrls } from '@/core/dicomLoader';
 import { disposeSampleVolume, disposeAllSampleVolumes } from '@/core/sampleLoader';
 import { disposeRawVolume, disposeAllRawVolumes } from '@/core/import/rawVolumeLoader';
@@ -196,7 +196,7 @@ export function ViewerShell({ autosave = true }: { autosave?: boolean } = {}) {
     if (present.size > 0) {
       for (const [uid, volumeId] of known) {
         if (present.has(uid)) continue;
-        try { cache.removeVolumeLoadObject(volumeId); } catch { /* not cached */ }
+        releaseVolume(volumeId);
         disposeSampleVolume(volumeId);
         disposeRawVolume(volumeId);
       }

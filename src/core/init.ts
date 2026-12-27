@@ -10,6 +10,7 @@ import { init as csToolsInit } from '@cornerstonejs/tools';
 // We do NOT call its init() because its internal worker URL is
 // incompatible with Vite's dep pre-bundling.
 import * as dicomImageLoader from '@cornerstonejs/dicom-image-loader';
+import { registerCharsetAliases } from './dicomCharset';
 
 let initialized = false;
 
@@ -19,10 +20,16 @@ export async function initCornerstone(): Promise<void> {
   console.log('[DQ-DICOM] Initializing...');
 
   // 1. Core + Tools (synchronous)
-  csRenderInit();
+  // useLegacyCameraFOV keeps the 2.x framing (a small margin around the
+  // image); 4.x+ otherwise fills the viewport edge to edge. init() deep-merges
+  // a partial config onto its defaults, though the type asks for all of it.
+  csRenderInit({ rendering: { useLegacyCameraFOV: true } } as Types.Cornerstone3DConfig);
   csToolsInit();
 
-  // 2. Register wadouri/wadors loaders with cornerstone
+  // 2. Register wadouri/wadors loaders with cornerstone (in 5.x this also
+  //    registers the @cornerstonejs/metadata providers). The charset aliases
+  //    must be in place before the first file is parsed.
+  registerCharsetAliases();
   dicomImageLoader.wadouri.register();
   dicomImageLoader.wadors.register();
 
