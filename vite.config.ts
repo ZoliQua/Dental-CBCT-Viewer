@@ -82,6 +82,14 @@ export default defineConfig({
       // a cold dev server discovers it on the first scan load, re-optimizes
       // and reloads the page mid-load (the first e2e test then fails).
       'comlink',
+      // The WASM codec loaders are CommonJS. The decode worker imports them
+      // lazily for compressed series (JPEG-LS, JPEG 2000, HTJ2K, JPEG 8-bit);
+      // unoptimised, a module worker cannot import them and such a series
+      // fails to load in the dev server (the production build bundles them).
+      '@cornerstonejs/codec-charls/decodewasmjs',
+      '@cornerstonejs/codec-openjpeg/decodewasmjs',
+      '@cornerstonejs/codec-openjph/wasmjs',
+      '@cornerstonejs/codec-libjpeg-turbo-8bit/decodewasmjs',
     ],
   },
 });
