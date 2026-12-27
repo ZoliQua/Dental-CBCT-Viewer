@@ -129,6 +129,8 @@ const pl: Dict = {
   'error.noDicom': 'Nie znaleziono plików DICOM. Pliki muszą mieć rozszerzenie .dcm lub nie mieć rozszerzenia.',
   'error.processFailed': 'Nie udało się przetworzyć plików DICOM.',
   'error.loadError': 'Błąd wczytywania plików: {msg}',
+  'error.volumeFailed': 'Nie udało się zbudować objętości tej serii, dlatego nie są z niej wyświetlane widoki ani pomiary. {msg}',
+  'error.dismiss': 'Zamknij',
 
   // Tools
   'tool.windowLevel': 'W/L',

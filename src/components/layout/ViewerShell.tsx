@@ -146,11 +146,16 @@ export function ViewerShell({ autosave = true }: { autosave?: boolean } = {}) {
       .catch((err) => {
         buildingVolumeRef.current = null;
         console.error('[DQ-DICOM] Volume creation failed:', err);
+        // Tell the user: without a volume the views stay empty, and an
+        // incomplete series must not look like a slow one.
+        if (activeSeriesRef.current === uid) {
+          dispatch({ type: 'SET_ERROR', payload: t('error.volumeFailed', { msg: err instanceof Error ? err.message : String(err) }) });
+        }
         // If the failure belonged to a series that is no longer active, retry
         // so the current series still gets its volume.
         if (activeSeriesRef.current !== uid) setBuildRetry(n => n + 1);
       });
-  }, [needsVolume, state.activeSeriesUID, state.study, state.volumeId, buildRetry, dispatch]);
+  }, [needsVolume, state.activeSeriesUID, state.study, state.volumeId, buildRetry, dispatch, t]);
 
   // Crosshairs is the default tool once a study is loaded in a multi-view
   // layout (needs the MPR viewports to exist first, hence the small delay).
@@ -290,6 +295,17 @@ export function ViewerShell({ autosave = true }: { autosave?: boolean } = {}) {
         )}
         <RegistrationPanel />
         {engineReady && <WindowLevelSync />}
+        {state.error && (
+          <div role="alert" className="absolute top-2 left-1/2 -translate-x-1/2 z-50 max-w-xl flex items-start gap-3 px-4 py-2 rounded-lg shadow-lg bg-red-600/95 text-white text-sm">
+            <span className="flex-1">{state.error}</span>
+            <button
+              onClick={() => dispatch({ type: 'SET_ERROR', payload: null })}
+              className="shrink-0 px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 text-xs"
+            >
+              {t('error.dismiss')}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

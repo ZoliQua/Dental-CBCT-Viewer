@@ -125,6 +125,8 @@ const hu: Dict = {
   'error.noDicom': 'Nem található DICOM fájl. A fájloknak .dcm kiterjesztéssel vagy kiterjesztés nélkülinek kell lenniük.',
   'error.processFailed': 'Nem sikerült a DICOM fájlok feldolgozása.',
   'error.loadError': 'Hiba a fájlok betöltésekor: {msg}',
+  'error.volumeFailed': 'A sorozat volumene nem épült fel, ezért sem nézet, sem mérés nem készül belőle. {msg}',
+  'error.dismiss': 'Bezárás',
 
   'tool.windowLevel': 'W/L',
   'tool.pan': 'Mozgatás',

@@ -129,6 +129,8 @@ const cs: Dict = {
   'error.noDicom': 'Nebyly nalezeny žádné soubory DICOM. Soubory musí mít příponu .dcm nebo žádnou příponu.',
   'error.processFailed': 'Zpracování souborů DICOM se nezdařilo.',
   'error.loadError': 'Chyba při načítání souborů: {msg}',
+  'error.volumeFailed': 'Objem této série se nepodařilo sestavit, proto se z ní nezobrazí žádný pohled ani měření. {msg}',
+  'error.dismiss': 'Zavřít',
 
   // Tools
   'tool.windowLevel': 'W/L',

@@ -129,6 +129,8 @@ const sk: Dict = {
   'error.noDicom': 'Nenašli sa žiadne súbory DICOM. Súbory musia mať príponu .dcm alebo žiadnu príponu.',
   'error.processFailed': 'Spracovanie súborov DICOM zlyhalo.',
   'error.loadError': 'Chyba pri načítaní súborov: {msg}',
+  'error.volumeFailed': 'Objem tejto série sa nepodarilo zostaviť, preto sa z nej nezobrazí žiadny pohľad ani meranie. {msg}',
+  'error.dismiss': 'Zavrieť',
 
   // Tools
   'tool.windowLevel': 'W/L',

@@ -129,6 +129,8 @@ const fr: Dict = {
   'error.noDicom': 'Aucun fichier DICOM trouvé. Les fichiers doivent avoir l’extension .dcm ou aucune extension.',
   'error.processFailed': 'Échec du traitement des fichiers DICOM.',
   'error.loadError': 'Erreur lors du chargement des fichiers : {msg}',
+  'error.volumeFailed': 'Le volume de cette série n’a pas pu être construit ; aucune vue ni mesure n’en est donc affichée. {msg}',
+  'error.dismiss': 'Fermer',
 
   // Outils
   'tool.windowLevel': 'W/L',

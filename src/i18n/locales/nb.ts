@@ -129,6 +129,8 @@ const nb: Dict = {
   'error.noDicom': 'Fant ingen DICOM-filer. Filene må ha filtypen .dcm eller ingen filtype.',
   'error.processFailed': 'Kunne ikke behandle DICOM-filene.',
   'error.loadError': 'Feil ved innlasting av filer: {msg}',
+  'error.volumeFailed': 'Volumet for denne serien kunne ikke bygges, så ingen visning eller måling vises fra den. {msg}',
+  'error.dismiss': 'Lukk',
 
   // Tools
   'tool.windowLevel': 'W/L',

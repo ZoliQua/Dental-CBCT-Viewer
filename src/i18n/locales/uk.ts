@@ -129,6 +129,8 @@ const uk: Dict = {
   'error.noDicom': 'Файли DICOM не знайдено. Файли повинні мати розширення .dcm або не мати розширення.',
   'error.processFailed': 'Не вдалося обробити файли DICOM.',
   'error.loadError': 'Помилка завантаження файлів: {msg}',
+  'error.volumeFailed': 'Не вдалося побудувати об’єм цієї серії, тому види й вимірювання з неї не показуються. {msg}',
+  'error.dismiss': 'Закрити',
 
   // Tools
   'tool.windowLevel': 'W/L',

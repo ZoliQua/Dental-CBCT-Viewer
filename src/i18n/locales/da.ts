@@ -129,6 +129,8 @@ const da: Dict = {
   'error.noDicom': 'Ingen DICOM-filer fundet. Filerne skal have filtypen .dcm eller ingen filtype.',
   'error.processFailed': 'DICOM-filerne kunne ikke behandles.',
   'error.loadError': 'Fejl ved indlæsning af filer: {msg}',
+  'error.volumeFailed': 'Volumenet for denne serie kunne ikke opbygges, så der vises ingen visning eller måling fra den. {msg}',
+  'error.dismiss': 'Luk',
 
   // Tools
   'tool.windowLevel': 'W/L',

@@ -129,6 +129,8 @@ const sv: Dict = {
   'error.noDicom': 'Inga DICOM-filer hittades. Filerna måste ha filändelsen .dcm eller sakna filändelse.',
   'error.processFailed': 'Det gick inte att bearbeta DICOM-filerna.',
   'error.loadError': 'Fel vid laddning av filer: {msg}',
+  'error.volumeFailed': 'Volymen för den här serien kunde inte byggas, så ingen vy eller mätning visas från den. {msg}',
+  'error.dismiss': 'Stäng',
 
   // Tools
   'tool.windowLevel': 'W/L',

@@ -129,6 +129,8 @@ const fi: Dict = {
   'error.noDicom': 'DICOM-tiedostoja ei löytynyt. Tiedostoilla on oltava .dcm-pääte tai ei päätettä lainkaan.',
   'error.processFailed': 'DICOM-tiedostojen käsittely epäonnistui.',
   'error.loadError': 'Virhe tiedostoja ladattaessa: {msg}',
+  'error.volumeFailed': 'Tämän sarjan tilavuutta ei voitu muodostaa, joten siitä ei näytetä näkymiä eikä mittauksia. {msg}',
+  'error.dismiss': 'Sulje',
 
   // Tools
   'tool.windowLevel': 'W/L',

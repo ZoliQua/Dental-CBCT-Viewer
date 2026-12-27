@@ -129,6 +129,8 @@ const ru: Dict = {
   'error.noDicom': 'Файлы DICOM не найдены. Файлы должны иметь расширение .dcm или не иметь расширения.',
   'error.processFailed': 'Не удалось обработать файлы DICOM.',
   'error.loadError': 'Ошибка загрузки файлов: {msg}',
+  'error.volumeFailed': 'Не удалось построить объём этой серии, поэтому виды и измерения по ней не показываются. {msg}',
+  'error.dismiss': 'Закрыть',
 
   // Tools
   'tool.windowLevel': 'W/L',

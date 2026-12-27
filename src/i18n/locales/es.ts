@@ -125,6 +125,8 @@ const es: Dict = {
   'error.noDicom': 'No se encontraron archivos DICOM. Los archivos deben tener extensión .dcm o ninguna.',
   'error.processFailed': 'No se pudieron procesar los archivos DICOM.',
   'error.loadError': 'Error al cargar los archivos: {msg}',
+  'error.volumeFailed': 'No se pudo construir el volumen de esta serie, por lo que no se muestra ninguna vista ni medición de ella. {msg}',
+  'error.dismiss': 'Cerrar',
 
   'tool.windowLevel': 'W/L',
   'tool.pan': 'Mover',

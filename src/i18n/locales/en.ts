@@ -129,6 +129,8 @@ const en: Dict = {
   'error.noDicom': 'No DICOM files found. Files must have a .dcm extension or no extension.',
   'error.processFailed': 'Failed to process the DICOM files.',
   'error.loadError': 'Error loading files: {msg}',
+  'error.volumeFailed': 'The volume of this series could not be built, so no view or measurement is shown from it. {msg}',
+  'error.dismiss': 'Close',
 
   // Tools
   'tool.windowLevel': 'W/L',

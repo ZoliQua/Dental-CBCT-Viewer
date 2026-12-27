@@ -125,6 +125,8 @@ const de: Dict = {
   'error.noDicom': 'Keine DICOM-Dateien gefunden. Dateien müssen die Endung .dcm oder keine Endung haben.',
   'error.processFailed': 'DICOM-Dateien konnten nicht verarbeitet werden.',
   'error.loadError': 'Fehler beim Laden der Dateien: {msg}',
+  'error.volumeFailed': 'Das Volumen dieser Serie konnte nicht erstellt werden; daher werden aus ihr weder Ansichten noch Messungen angezeigt. {msg}',
+  'error.dismiss': 'Schließen',
 
   'tool.windowLevel': 'W/L',
   'tool.pan': 'Verschieben',
