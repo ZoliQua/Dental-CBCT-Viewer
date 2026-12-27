@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main, beta]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Build (type check + app)
+        run: npm run build
+      - name: Build the npm package
+        run: npm run build:lib
+      - name: Install Chromium for the e2e tests
+        run: npx playwright install --with-deps chromium
+      # Includes synthetic RLE / JPEG-LS / JPEG 2000 series (no patient data),
+      # a non-standard character set, a corrupt slice and the drill-guide STL.
+      - name: End-to-end tests
+        run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

@@ -117,8 +117,29 @@ project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from
   failed to load under `npm run dev` (the production build was not
   affected). Checked bit for bit against the original pixels for RLE,
   JPEG-LS and JPEG 2000.
+- **A series whose volume cannot be built now says so.** The views used to
+  stay empty with the reason only in the browser console; a red banner over
+  the views now gives it (new `error.volumeFailed` / `error.dismiss` strings
+  in all 15 languages). Errors raised while a study is open, which were not
+  shown at all, appear there too.
 - **Closing a study removes its volume from every view** before the volume
   is released, instead of leaving actors that point at freed memory.
+
+### Development
+
+- **CI on GitHub Actions** (`.github/workflows/ci.yml`, on `main`, `beta` and
+  pull requests): lint, unit tests, app and package builds, end-to-end tests.
+- **ESLint** (`npm run lint`, flat config with typescript-eslint and the
+  React hooks rules). `any` and the new React Compiler rules are warnings for
+  now; there are no errors.
+- **End-to-end tests of the DICOM path.** The bundled sample is a raw volume,
+  so it never exercised the decode worker. New synthetic series (a phantom,
+  no patient data) in RLE, JPEG-LS and JPEG 2000, encoded with Cornerstone's
+  own codecs, are checked bit for bit in the page; others cover a "utf-8"
+  character set with accents, a corrupt slice mid-series, and the drill-guide
+  STL, which must be a closed, consistently oriented surface. Removing the
+  dev-server codec fix above makes the JPEG-LS and JPEG 2000 tests fail.
+- `engines.node` is now `^20.19.0 || >=22.12.0`, as Vite 8 requires.
 
 ### Security
 

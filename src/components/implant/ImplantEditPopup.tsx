@@ -89,7 +89,7 @@ export function ImplantEditPopup({ implantId, onClose }: ImplantEditPopupProps) 
       {/* Click-away backdrop */}
       <div className="fixed inset-0 z-40" onClick={onClose} />
 
-      <div className="fixed left-[20rem] top-24 z-50 w-64 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-600 rounded-lg shadow-xl p-3 space-y-3">
+      <div data-testid="implant-edit" className="fixed left-[20rem] top-24 z-50 w-64 bg-white border border-gray-300 dark:bg-gray-800 dark:border-gray-600 rounded-lg shadow-xl p-3 space-y-3">
         <div className="flex items-center justify-between">
           <span className="text-sm font-bold text-dental-600 dark:text-dental-400 select-none">{implant.name}</span>
           <button
