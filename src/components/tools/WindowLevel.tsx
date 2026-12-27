@@ -1,6 +1,7 @@
 import { getRenderingEngine } from '@cornerstonejs/core';
 import { WL_PRESETS } from '@/types/dicom';
 import { RENDERING_ENGINE_ID } from '@/core/constants';
+import { linearWindow } from '@/core/linearWindow';
 import { useI18n } from '@/i18n/I18nContext';
 import { useViewer } from '@/context/ViewerContext';
 
@@ -17,7 +18,7 @@ export function WindowLevelPresets({ vertical = false }: { vertical?: boolean })
     engine?.getViewports().forEach((vp) => {
       if (typeof (vp as any).setProperties !== 'function') return;
       try {
-        (vp as any).setProperties({ voiRange: { lower: wc - ww / 2, upper: wc + ww / 2 } });
+        (vp as any).setProperties(linearWindow(wc, ww));
         vp.render();
       } catch {
         /* viewport type without VOI — ignore */

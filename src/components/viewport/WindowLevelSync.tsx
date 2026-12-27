@@ -18,6 +18,7 @@
 import { useEffect, useRef } from 'react';
 import { getRenderingEngine, Enums } from '@cornerstonejs/core';
 import { useViewer } from '@/context/ViewerContext';
+import { linearWindow } from '@/core/linearWindow';
 import { RENDERING_ENGINE_ID, VP_AXIAL, VP_SAGITTAL, VP_CORONAL } from '@/core/constants';
 
 const MPR_IDS = [VP_AXIAL, VP_SAGITTAL, VP_CORONAL];
@@ -34,10 +35,9 @@ export function WindowLevelSync() {
     if (!engine) return;
     const { wc, ww } = state.windowLevel;
     applyingRef.current = true;
-    const range = { lower: wc - ww / 2, upper: wc + ww / 2 };
     for (const id of MPR_IDS) {
       const vp = engine.getViewport(id) as any;
-      try { vp?.setProperties?.({ voiRange: range }); vp?.render?.(); } catch { /* not ready */ }
+      try { vp?.setProperties?.(linearWindow(wc, ww)); vp?.render?.(); } catch { /* not ready */ }
     }
     const t = window.setTimeout(() => { applyingRef.current = false; }, 60);
     return () => window.clearTimeout(t);
@@ -57,7 +57,7 @@ export function WindowLevelSync() {
       const applyState = () => {
         const { wc, ww } = wlRef.current;
         applyingRef.current = true;
-        try { vp.setProperties?.({ voiRange: { lower: wc - ww / 2, upper: wc + ww / 2 } }); vp.render?.(); } catch { /* not ready */ }
+        try { vp.setProperties?.(linearWindow(wc, ww)); vp.render?.(); } catch { /* not ready */ }
         window.setTimeout(() => { applyingRef.current = false; }, 60);
       };
 
