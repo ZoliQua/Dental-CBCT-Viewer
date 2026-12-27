@@ -68,7 +68,45 @@ export function voxelReader(volume: ReadableVolume): (i: number, j: number, k: n
   // the very array `getAtIJK` reads through `getAtIndex`.
   const sliceAt = (k: number) =>
     cache.getImage(imageIds[k])?.voxelManager?.getScalarData() as SlicePixels | undefined;
-  return sliceVoxelAccessor(dims, sliceAt, generic);
+  const raw = sliceVoxelAccessor(dims, sliceAt, generic);
+  return withModalityLut(raw, dims[2], (k) => cache.getImage(imageIds[k]));
+}
+
+/**
+ * Slices that hold stored values instead of HU get their modality LUT
+ * (RescaleSlope/Intercept) applied here.
+ *
+ * Cornerstone normally decodes straight to HU ("pre-scaled"). It does not
+ * when the rescale is non-integer and the GPU cannot render float textures
+ * (common on mobile), and then only the slices it prefetched are in HU.
+ * Every HU-based number (bone quality, the panoramic and cross-section
+ * windowing, metal detection) reads through this, so a slice is rescaled
+ * unless its image says it already is. No slice to rescale (the usual case)
+ * → the reader is returned unchanged, with no cost.
+ */
+export function withModalityLut(
+  read: (i: number, j: number, k: number) => number,
+  slices: number,
+  imageAt: (k: number) => Pick<Types.IImage, 'slope' | 'intercept' | 'preScale'> | undefined,
+): (i: number, j: number, k: number) => number {
+  let slope: Float64Array | null = null;
+  let intercept: Float64Array | null = null;
+  for (let k = 0; k < slices; k++) {
+    const img = imageAt(k);
+    if (!img || img.preScale?.scaled) continue;
+    const m = Number.isFinite(img.slope) ? img.slope : 1;
+    const b = Number.isFinite(img.intercept) ? img.intercept : 0;
+    if (m === 1 && b === 0) continue;
+    if (!slope) { slope = new Float64Array(slices).fill(1); intercept = new Float64Array(slices); }
+    slope[k] = m;
+    intercept![k] = b;
+  }
+  if (!slope) return read;
+  const s = slope, c = intercept!;
+  return (i, j, k) => {
+    const v = read(i, j, k);
+    return k >= 0 && k < slices ? v * s[k] + c[k] : v;
+  };
 }
 
 export function getVolumeData(volumeId: string): VolumeSamplingData | null {
