@@ -7,7 +7,7 @@
  */
 
 import type { ImplantData, AnatomyMarker, MeasurementLayer, ProjectionMode, GuideParams, GuidedPlan, ScanMesh, ScanType } from '@/types/dicom';
-import { GUIDE_DEFAULTS, SCAN_TYPES, SCAN_DEFAULTS } from '@/types/dicom';
+import { GUIDE_DEFAULTS, SCAN_TYPES, SCAN_DEFAULTS, ANATOMY_DEFAULTS } from '@/types/dicom';
 import type { ReportFields, DisplayConfig } from '@/context/ViewerContext';
 import { DISPLAY_DEFAULTS } from '@/context/ViewerContext';
 
@@ -156,12 +156,22 @@ function validateImplants(v: unknown): ImplantData[] {
   return out;
 }
 
+/** A `#rrggbb` colour, else the fallback (colours end up in SVG/CSS styles). */
+const hexColor = (v: unknown, fallback: string): string =>
+  (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v) ? v : fallback);
+
 function validateAnatomy(v: unknown): AnatomyMarker[] {
   if (!Array.isArray(v)) return [];
   return v.filter((a): a is AnatomyMarker =>
-    isObj(a) && typeof a.id === 'string' && isFiniteNum(a.radius) && a.radius > 0 && a.radius <= 20
+    isObj(a) && typeof a.id === 'string'
+    // The type picks the clearance rule (nerve vs sinus): an unknown one
+    // would drop out of the safety checks, so the marker is refused.
+    && (a.type === 'nerve' || a.type === 'sinus')
+    && isFiniteNum(a.radius) && a.radius > 0 && a.radius <= 20
     && Array.isArray(a.points) && a.points.length <= MAX_ANATOMY_POINTS
-    && a.points.every(p => inRange(p, 3))).slice(0, MAX_ANATOMY);
+    && a.points.every(p => inRange(p, 3)))
+    .slice(0, MAX_ANATOMY)
+    .map((a) => ({ ...a, color: hexColor(a.color, ANATOMY_DEFAULTS[a.type].color) }));
 }
 
 function validateMeasurements(v: unknown): MeasurementLayer[] {
@@ -235,7 +245,7 @@ export function planFromObject(obj: any): ParsedPlan | null {
     panoramicResolution: clamp(obj.panoramicResolution, 0.3, 0.1, 5),
     safety: {
       marginMm: clamp(s.marginMm, 1, 0, 10),
-      color: str(s.color, '#ff3c3c'),
+      color: hexColor(s.color, '#ff3c3c'),
       nerveMm: clamp(s.nerveMm, 2, 0, 20),
       sinusMm: clamp(s.sinusMm, 1, 0, 20),
       neighborMm: clamp(s.neighborMm, 3, 0, 20),
@@ -266,7 +276,7 @@ export function planFromObject(obj: any): ParsedPlan | null {
       showBirth: bool(d2.showBirth, DISPLAY_DEFAULTS.showBirth),
       showDate: bool(d2.showDate, DISPLAY_DEFAULTS.showDate),
       showClinic: bool(d2.showClinic, DISPLAY_DEFAULTS.showClinic),
-      labelColor: str(d2.labelColor, DISPLAY_DEFAULTS.labelColor),
+      labelColor: hexColor(d2.labelColor, DISPLAY_DEFAULTS.labelColor),
       labelSizeMain: clamp(d2.labelSizeMain, clamp(d2.labelSize, DISPLAY_DEFAULTS.labelSizeMain, 6, 60), 6, 60),
       labelSizeSide: clamp(d2.labelSizeSide, DISPLAY_DEFAULTS.labelSizeSide, 6, 60),
       labelAlign: d2.labelAlign === 'left' || d2.labelAlign === 'right' ? d2.labelAlign : 'center',

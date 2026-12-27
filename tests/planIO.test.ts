@@ -135,6 +135,28 @@ describe('planFromObject validation', () => {
     expect(r.anatomy.some(a => a.id === 'huge')).toBe(false);
   });
 
+  it('refuses anatomy markers of an unknown type (they would skip the clearance checks)', () => {
+    const marker = sample.anatomy[0];
+    const r = planFromObject({
+      version: 1,
+      anatomy: [marker, { ...marker, id: 'x', type: 'vessel' }, { ...marker, id: 'y', type: undefined }],
+    })!;
+    expect(r.anatomy.map(a => a.id)).toEqual(['n1']);
+  });
+
+  it('replaces colours that are not #rrggbb with the defaults', () => {
+    const marker = sample.anatomy[0];
+    const r = planFromObject({
+      version: 1,
+      anatomy: [{ ...marker, color: 'red;background:url(x)' }],
+      safety: { ...sample.safety, color: 'javascript:alert(1)' },
+      display: { ...sample.display, labelColor: 'expression(1)' },
+    })!;
+    expect(r.anatomy[0].color).toMatch(/^#[0-9a-fA-F]{6}$/);
+    expect(r.safety.color).toBe('#ff3c3c');
+    expect(r.display.labelColor).toBe('#fbbf24');
+  });
+
   it('treats missing/non-array collections as empty, null arch curve as null', () => {
     const r = planFromObject({ version: 1, implants: 'x', anatomy: 5, archCurveControlPoints: 'y' })!;
     expect(r.implants).toEqual([]);
