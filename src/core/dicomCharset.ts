@@ -14,18 +14,7 @@
  */
 
 import { registerCharacterSet } from '@dcmjs-org/core';
-
-/** Non-standard value as written in (0008,0005) → WHATWG encoding label. */
-export const CHARSET_ALIASES: Readonly<Record<string, string>> = {
-  'utf-8': 'utf-8',
-  utf8: 'utf-8',
-  'iso-8859-1': 'latin1',
-  latin1: 'latin1',
-  'iso-8859-2': 'iso-8859-2',
-  latin2: 'iso-8859-2',
-  'windows-1250': 'windows-1250',
-  'windows-1252': 'windows-1252',
-};
+import { CHARSET_ALIASES } from './dicomText';
 
 let registered = false;
 

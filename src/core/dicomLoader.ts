@@ -1,5 +1,6 @@
 import dicomParser from 'dicom-parser';
 import type { DicomSeriesInfo, DicomStudyInfo } from '@/types/dicom';
+import { textDecoderFor } from './dicomText';
 
 interface ParsedDicomFile {
   imageId: string;
@@ -23,7 +24,6 @@ interface ParsedDicomFile {
   institution: string;
 }
 
-const utf8Decoder = new TextDecoder('utf-8');
 
 // Every object URL handed to the cornerstone wadouri loader. They must stay
 // alive while the study is open; revokeAllBlobUrls() releases them on purge.
@@ -42,12 +42,13 @@ export function revokeAllBlobUrls(): void {
  * multi-byte encodings like UTF-8 (ISO_IR 192).  When the dataset
  * uses UTF-8 we re-decode the raw bytes with TextDecoder.
  */
-function getString(dataSet: dicomParser.DataSet, tag: string, isUtf8 = false): string {
-  if (isUtf8) {
+function getString(dataSet: dicomParser.DataSet, tag: string, decoder: TextDecoder | null = null): string {
+  if (decoder) {
     const el = dataSet.elements[tag];
     if (!el || el.length === 0) return '';
     const bytes = new Uint8Array(dataSet.byteArray.buffer, dataSet.byteArray.byteOffset + el.dataOffset, el.length);
-    return utf8Decoder.decode(bytes).trim();
+    // DICOM pads text with spaces or NULs.
+    return decoder.decode(bytes).replace(/\0+$/, '').trim();
   }
   const value = dataSet.string(tag);
   return value ? value.trim() : '';
@@ -118,9 +119,8 @@ export async function parseDicomFiles(
       blobUrls.push(url);
       const imageId = `wadouri:${url}`;
 
-      // Check character set — ISO_IR 192 = UTF-8
-      const charset = dataSet.string('x00080005') || '';
-      const utf8 = charset.indexOf('ISO_IR 192') !== -1;
+      // Text tags are decoded with the file's character set (0008,0005).
+      const text = textDecoderFor(dataSet.string('x00080005'));
 
       parsed.push({
         imageId,
@@ -130,19 +130,19 @@ export async function parseDicomFiles(
         sliceLocation: getFloat(dataSet, 'x00201041'),
         ippZ: getIPPz(dataSet),
         iop: getString(dataSet, 'x00200037'),
-        seriesDescription: getString(dataSet, 'x0008103e', utf8),
+        seriesDescription: getString(dataSet, 'x0008103e', text),
         seriesNumber: getInt(dataSet, 'x00200011'),
         modality: getString(dataSet, 'x00080060'),
         // Rows/Columns are US (uint16) — binary, not IntegerString.
         rows: dataSet.uint16('x00280010') ?? 0,
         columns: dataSet.uint16('x00280011') ?? 0,
         pixelSpacing: parseFloat((dataSet.string('x00280030') ?? '').split('\\')[0]) || 0,
-        patientName: getString(dataSet, 'x00100010', utf8),
-        patientId: getString(dataSet, 'x00100020', utf8),
-        patientBirthDate: getString(dataSet, 'x00100030', utf8),
-        studyDescription: getString(dataSet, 'x00081030', utf8),
+        patientName: getString(dataSet, 'x00100010', text),
+        patientId: getString(dataSet, 'x00100020', text),
+        patientBirthDate: getString(dataSet, 'x00100030', text),
+        studyDescription: getString(dataSet, 'x00081030', text),
         studyDate: getString(dataSet, 'x00080020'),
-        institution: getString(dataSet, 'x00080080', utf8),
+        institution: getString(dataSet, 'x00080080', text),
       });
     } catch (err) {
       console.warn(`[DQ-DICOM] Skipping ${file.name}:`, err);
