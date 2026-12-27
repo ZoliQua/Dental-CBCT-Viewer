@@ -90,7 +90,7 @@ const typedArrayConstructors: Record<string, any> = {
   Float32Array,
 };
 
-function postProcessDecodedPixels(imageFrame: any, options: any, start: number, decodeConfig: any) {
+function postProcessDecodedPixels(imageFrame: any, options: any, start: number, _decodeConfig: any) {
   const shouldShift =
     imageFrame.pixelRepresentation !== undefined && imageFrame.pixelRepresentation === 1;
   const shift =
@@ -168,7 +168,7 @@ function postProcessDecodedPixels(imageFrame: any, options: any, start: number, 
   return imageFrame;
 }
 
-function handleTargetBuffer(options: any, imageFrame: any, pixelDataArray: any) {
+function handleTargetBuffer(options: any, imageFrame: any, _pixelDataArray: any) {
   const { arrayBuffer, type, offset: rawOffset = 0, length: rawLength, rows } = options.targetBuffer;
   const TC = typedArrayConstructors[type];
   if (!TC) throw new Error(`target array ${type} is not supported`);

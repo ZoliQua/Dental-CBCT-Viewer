@@ -213,8 +213,8 @@ class PointGrid {
 
   constructor(private readonly points: Vec3[]) {
     // Aim for a handful of points per cell, from the cloud's own density.
-    let lo = [Infinity, Infinity, Infinity];
-    let hi = [-Infinity, -Infinity, -Infinity];
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
     for (const p of points) {
       for (let a = 0; a < 3; a++) {
         if (p[a] < lo[a]) lo[a] = p[a];
