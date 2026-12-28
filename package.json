@@ -102,10 +102,10 @@
     "react-dom": "^18.3.1 || ^19.0.0"
   },
   "dependencies": {
-    "@cornerstonejs/core": "^2.0.0",
-    "@cornerstonejs/dicom-image-loader": "^2.0.0",
-    "@cornerstonejs/tools": "^2.0.0",
-    "@kitware/vtk.js": "^32.9.0",
+    "@cornerstonejs/core": "^5.29.8",
+    "@cornerstonejs/dicom-image-loader": "^5.29.8",
+    "@cornerstonejs/tools": "^5.29.8",
+    "@kitware/vtk.js": "^38.3.6",
     "dicom-parser": "^1.8.21",
     "jspdf": "^4.2.1",
     "manifold-3d": "^3.5.1"
